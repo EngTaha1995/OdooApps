@@ -16,8 +16,8 @@ Backend restyling, independent of any business module.
 - Per-user appearance preferences: colour scheme and an uploadable interface font.
 """,
     'author': 'Taha Mohamed',
-    'company': 'IBN Global',
-    'maintainer': 'IBN Global',
+    'company': 'egstars',
+    'maintainer': 'egstars',
     'version': '1.1',
     'category': 'Theme/Backend',
     'Price':4.99,
