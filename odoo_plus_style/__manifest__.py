@@ -1,33 +1,10 @@
 {
     'name': 'OdooPlusStyle',
-<<<<<<< HEAD
-    'summary': 'Navy backend theme, left app rail and per-user appearance settings',
-=======
     'summary': 'Dark navy backend theme with a collapsible left app rail and per-user appearance settings',
->>>>>>> main
     'description': """
 OdooPlusStyle
 =============
 
-<<<<<<< HEAD
-Backend restyling, independent of any business module.
-
-- Navy colour scheme across the whole backend, replacing the default purple
-  at SCSS level so derived colours follow too.
-- A collapsible left app rail with hover-to-expand and cascading menus,
-  replacing the top navbar on desktop.
-- The systray (activities, messages, user menu) re-hosted at the top of the rail.
-- Navy radio styling in the user dropdown's presence selector.
-- Per-user appearance preferences: colour scheme and an uploadable interface font.
-""",
-    'author': 'Taha Mohamed',
-    'company': 'egstars',
-    'maintainer': 'egstars',
-    'version': '1.1',
-    'category': 'Theme/Backend',
-    'price': 4.99,
-    'currency': 'USD',
-=======
 A backend theme for Odoo 19 Community. It replaces the purple top-navbar
 layout with a dark, navy-based interface built around a collapsible left app
 rail, and lets every user choose their own appearance without affecting
@@ -95,11 +72,10 @@ Notes
   menu tint, while the page surfaces behind them are common to both.
 """,
     'author': 'Taha Mohamed',
-    'company': 'EGStars',
-    'maintainer': 'EGStars',
+    'company': 'egstars',
+    'maintainer': 'egstars',
     'version': '1.1',
     'category': 'Theme/Backend',
->>>>>>> main
     # Community-only, and deliberately just 'web'. user_menu.scss styles a
     # mail component (.o-mail-ImStatusDropdown) but purely by CSS selector,
     # so it degrades to a no-op when mail is absent rather than needing it.
@@ -129,17 +105,10 @@ Notes
     'data': [
         'views/res_users_views.xml',
     ],
-<<<<<<< HEAD
-    'installable': True,
-    'application': False,
-    'auto_install': False,
-    'license': 'LGPL-3',
-=======
     'price': 4.99,
     'currency': 'USD',
     'installable': True,
     'application': False,
     'auto_install': False,
     'license': 'OPL-1',
->>>>>>> main
 }
