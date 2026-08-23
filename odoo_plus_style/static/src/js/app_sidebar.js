@@ -8,15 +8,18 @@
 //  only ever on an explicit click.
 //
 //  The systray (messages, activities, notifications, preferences) is
-//  re-hosted at the bottom of the rail, folded into a single "User" node,
-//  since the navbar no longer renders on desktop. Below md the rail hides
-//  and the stock navbar takes over, so items are never mounted twice.
+//  re-hosted at the foot of the rail and revealed by the same hover that
+//  expands it -- laid out horizontally, the geometry those components
+//  were built for. Below md the rail hides and the stock navbar takes
+//  over, so items are never mounted twice.
 // =====================================================================
 
 import { Component, onWillUnmount, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { ErrorHandler } from "@web/core/utils/components";
+import { user } from "@web/core/user";
+import { imageUrl } from "@web/core/utils/urls";
 
 const systrayRegistry = registry.category("systray");
 
@@ -29,13 +32,16 @@ export class OpsAppSidebar extends Component {
         this.menuService = useService("menu");
         this.ui = useState(useService("ui"));
 
+        this.userName = user.name;
+        this.avatarUrl = imageUrl("res.partner", user.partnerId, "avatar_128", {
+            unique: user.writeDate,
+        });
+
         this.state = useState({
             // true while the pointer is over the rail
             expanded: false,
             // ids of every unfolded node, at any depth
             openIds: [],
-            // the "User" node at the bottom, folded by default
-            userOpen: false,
         });
 
         const rerender = () => this.render();
@@ -45,6 +51,7 @@ export class OpsAppSidebar extends Component {
             this.env.bus.removeEventListener("MENUS:APP-CHANGED", rerender);
             systrayRegistry.removeEventListener("UPDATE", rerender);
         });
+
     }
 
     get apps() {

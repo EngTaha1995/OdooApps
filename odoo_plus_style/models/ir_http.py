@@ -11,6 +11,22 @@ from odoo import models
 class IrHttp(models.AbstractModel):
     _inherit = 'ir.http'
 
+    # Schemes that want the dark-compiled bundle rather than the light one.
+    OPS_DARK_SCHEMES = ('navy', 'midnight')
+
+    def color_scheme(self):
+        """Serve web.assets_web_dark to users on a dark scheme.
+
+        Odoo decides light vs dark here, per request, and the webclient
+        template picks the bundle from it. Routing the choice through this
+        hook is what makes the whole backend -- body, sheets, tables, not
+        just the surfaces we name -- follow the user's preference, and it
+        stays per-user because it is evaluated per request.
+        """
+        if self.env.user.ops_color_scheme in self.OPS_DARK_SCHEMES:
+            return 'dark'
+        return super().color_scheme()
+
     def session_info(self):
         info = super().session_info()
         user = self.env.user

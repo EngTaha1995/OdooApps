@@ -238,56 +238,46 @@ $ops-rail-speed: .18s;
     // --- Systray ------------------------------------------------------------
     // Carries .o_main_navbar so systray items keep their own styling; here we
     // only undo the horizontal-bar layout that class assumes.
-    // --- "User" node, pinned to the bottom -------------------------------
-    // Messages, activities, notifications and preferences all live behind one
-    // cascading node so the rail keeps a single interaction model.
+    // --- Foot of the rail -------------------------------------------------
     .ops_sidebar_user {
         margin-top: auto;   // pin to the bottom of the flex column
         border-top: 1px solid $ops-rail-border;
     }
 
-    .ops_user_toggle {
-        min-height: 44px;
+    .ops_user_identity {
+        min-height: 48px;
         color: $ops-rail-fg;
         font-size: .9rem;
         font-weight: 500;
-        padding-right: 0;
+    }
 
-        .ops_app_icon i {
-            width: 24px;
-            height: 24px;
-            border-radius: 4px;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: transparent;
+    .ops_user_avatar {
+        width: 28px;
+        height: 28px;
+        object-fit: cover;
+    }
+
+    // The systray strip needs the rail's full expanded width to lay out, so
+    // it is revealed by the hover rather than clipped at 56px. Carries
+    // .o_main_navbar so each item keeps its native styling and the navbar
+    // height variable it sizes against.
+    .ops_user_systray.o_main_navbar {
+        display: none;
+        height: 46px;
+        min-height: 0;
+        padding: 0 .25rem;
+        border-top: 1px solid $ops-rail-border;
+        border-bottom: 0;
+
+        .o_menu_systray {
+            width: 100%;
+            height: 100%;
         }
     }
 
-    // Carries .o_main_navbar so each systray component keeps its own styling;
-    // here we only undo the horizontal-bar layout that class assumes and
-    // stack the entries instead.
-    .ops_user_items.o_main_navbar {
-        display: block;
-        height: auto;
-        min-height: 0;
-        padding: .15rem 0 .35rem;
-        border-bottom: 0;
-        background-color: rgba(0, 0, 0, .16);
-
-        .o_menu_systray {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            width: 100%;
-
-            // Systray entries are built for a horizontal bar: let them fill
-            // the rail width and align left once the labels are visible.
-            > * {
-                width: 100%;
-            }
-        }
+    &.ops_expanded .ops_user_systray.o_main_navbar {
+        display: flex;
+        align-items: center;
     }
 }
 

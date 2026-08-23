@@ -15,13 +15,14 @@ class ResUsers(models.Model):
     ops_color_scheme = fields.Selection(
         selection=[
             ('navy', 'Navy'),
+            ('midnight', 'Midnight (near-black navy)'),
             ('odoo', 'Odoo Purple'),
         ],
         string='Colour Scheme',
         default='navy',
         required=True,
         help='Accent colour used across the backend: buttons, links, active '
-             'rows, the app rail and form widgets.',
+             'rows, menus, the app rail and form widgets.',
     )
     ops_panel_position = fields.Selection(
         selection=[

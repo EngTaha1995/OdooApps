@@ -37,28 +37,78 @@
     --ops-surface-hover: #{$ops-navy-50};
     --ops-surface-selected: #{$ops-navy-100};
     --ops-border: #{$ops-navy-200};
+
+    // Menu surfaces are dark, matching the rail -- the Enterprise dark-mode
+    // look. Kept as their own tokens so the menu ground can be retuned
+    // without touching the light page surfaces above.
+    --ops-menu-bg: #{$ops-navy-800};
+    --ops-menu-fg: #{rgba(#fff, .87)};
+    --ops-menu-fg-strong: #ffffff;
+    --ops-menu-muted: #{rgba(#fff, .55)};
+    --ops-menu-hover-bg: #{$ops-navy-600};
+    --ops-menu-active-bg: #{$ops-navy-500};
+    --ops-menu-border: #{rgba(#fff, .12)};
 }
 
 // --- Menus -------------------------------------------------------------
 // NOTE: Odoo 19 compiles Bootstrap with an EMPTY $prefix, so the runtime
-// variables are --btn-bg / --dropdown-link-hover-bg / --primary, NOT the
-// stock --bs-* names. Overriding the --bs-* spellings compiles fine and
-// does nothing at all.
+// variables are --dropdown-* / --btn-* / --primary, NOT the stock --bs-*
+// names. Overriding the --bs-* spellings compiles fine and does nothing.
 //
-// Menus stay on a light ground with the ramp driving text, hover and
-// selection: the badges, status dots and form controls Odoo renders inside
-// menus stay legible that way. For solid-navy menus instead, set
-// --dropdown-bg to var(--ops-navy-800) and --dropdown-color to #fff here.
+// Every dropdown gets the dark navy ground, so menus read as one surface
+// with the rail rather than punching white holes in it.
 .dropdown-menu,
 .o-dropdown--menu {
-    --dropdown-color: var(--ops-navy-900);
-    --dropdown-link-color: var(--ops-navy-900);
-    --dropdown-link-hover-bg: var(--ops-surface-hover);
-    --dropdown-link-hover-color: var(--ops-accent);
-    --dropdown-link-active-bg: var(--ops-surface-selected);
-    --dropdown-link-active-color: var(--ops-accent);
-    --dropdown-border-color: var(--ops-border);
-    --dropdown-header-color: var(--ops-navy-400);
+    --dropdown-bg: var(--ops-menu-bg);
+    --dropdown-color: var(--ops-menu-fg);
+    --dropdown-border-color: var(--ops-menu-border);
+    --dropdown-divider-bg: var(--ops-menu-border);
+    --dropdown-link-color: var(--ops-menu-fg);
+    --dropdown-link-hover-color: var(--ops-menu-fg-strong);
+    --dropdown-link-hover-bg: var(--ops-menu-hover-bg);
+    --dropdown-link-active-color: var(--ops-menu-fg-strong);
+    --dropdown-link-active-bg: var(--ops-menu-active-bg);
+    --dropdown-link-disabled-color: #{rgba(#fff, .38)};
+    --dropdown-header-color: var(--ops-menu-muted);
+
+    // Odoo sprinkles light-surface utilities through menu content. On a dark
+    // ground they render dark-on-dark, so they have to be reclaimed. Scoped
+    // to menus only -- these classes stay untouched everywhere else.
+    .text-muted,
+    .text-body,
+    .text-dark,
+    .text-black,
+    .text-900,
+    .text-800,
+    .text-700 {
+        color: var(--ops-menu-muted) !important;
+    }
+
+    .bg-white,
+    .bg-light,
+    .bg-100,
+    .bg-view {
+        background-color: transparent !important;
+    }
+
+    .dropdown-header,
+    .dropdown-menu_group {
+        color: var(--ops-menu-muted);
+    }
+
+    hr,
+    .dropdown-divider {
+        border-color: var(--ops-menu-border);
+        opacity: 1;
+    }
+
+    // Form controls keep a light ground so typed text stays legible; only
+    // their borders are pulled into the palette.
+    .form-control,
+    .form-select,
+    .o_input {
+        border-color: var(--ops-menu-border);
+    }
 }
 
 // --- Buttons -----------------------------------------------------------
@@ -150,6 +200,34 @@
     }
 }
 
+// --- Midnight: near-black navy ------------------------------------------
+// A deeper edition of the same family. The rail and menus go almost black
+// while the page body stays light, so the accent has to stay dark enough to
+// carry white button text and light enough to read as a link on white.
+:root[data-ops-theme="midnight"] {
+    --ops-rail-bg: #080c16;
+    --ops-rail-bg-hover: #141c30;
+    --ops-rail-bg-active: #1f2b4a;
+
+    --ops-menu-bg: #0b1120;
+    --ops-menu-hover-bg: #1a2440;
+    --ops-menu-active-bg: #26335c;
+    --ops-menu-border: #{rgba(#fff, .10)};
+
+    --ops-accent: #{$ops-navy-800};
+    --ops-accent-hover: #{$ops-navy-900};
+    --ops-accent-active: #05080d;
+    --ops-surface-hover: #eef1f6;
+    --ops-surface-selected: #dde3ee;
+    --ops-border: #c3cbd9;
+
+    --primary: #{$ops-navy-800};
+    --primary-rgb: 26, 43, 74;
+    --link-color: #{$ops-navy-800};
+    --link-color-rgb: 26, 43, 74;
+    --link-hover-color: #{$ops-navy-900};
+}
+
 // --- Opt back out to Odoo purple ---------------------------------------
 // Only the CSS-variable-driven surfaces revert; colours Odoo compiled
 // statically stay navy. Navy is the fully-themed option by design.
@@ -164,6 +242,10 @@
     --ops-surface-hover: #f5f3f8;
     --ops-surface-selected: #e8e4f0;
     --ops-border: #d5cee1;
+
+    --ops-menu-bg: #3d3448;
+    --ops-menu-hover-bg: #5a4f7e;
+    --ops-menu-active-bg: #71639e;
 
     --primary: #71639e;
     --primary-rgb: 113, 99, 158;

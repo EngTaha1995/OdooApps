@@ -1,0 +1,156 @@
+<section style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#374151;line-height:1.6;">
+
+  <!-- ============================= HERO ============================= -->
+  <div style="background:#1a2b4a;background:linear-gradient(135deg,#1a2b4a 0%,#0b1120 100%);color:#ffffff;padding:56px 32px;text-align:center;border-radius:8px;">
+    <h1 style="margin:0 0 12px;font-size:44px;font-weight:700;color:#ffffff;letter-spacing:-.5px;">OdooPlusStyle</h1>
+    <p style="margin:0 auto;max-width:720px;font-size:20px;color:#c0cee5;">
+      A genuinely dark backend for Odoo&nbsp;19 Community, built around a collapsible
+      left app rail &mdash; with colour scheme, panel side and even the interface font
+      chosen by each user.
+    </p>
+    <p style="margin:28px 0 0;">
+      <span style="display:inline-block;background:rgba(255,255,255,.12);color:#e2e9f4;padding:7px 16px;border-radius:20px;font-size:14px;margin:4px;">Odoo 19 Community</span>
+      <span style="display:inline-block;background:rgba(255,255,255,.12);color:#e2e9f4;padding:7px 16px;border-radius:20px;font-size:14px;margin:4px;">No business-module dependency</span>
+      <span style="display:inline-block;background:rgba(255,255,255,.12);color:#e2e9f4;padding:7px 16px;border-radius:20px;font-size:14px;margin:4px;">Per-user settings</span>
+    </p>
+  </div>
+
+  <!-- ======================== WHY IT IS DIFFERENT ==================== -->
+  <div style="padding:48px 32px 8px;">
+    <h2 style="font-size:30px;color:#1a2b4a;margin:0 0 16px;font-weight:700;">Actually dark, not just re-tinted</h2>
+    <p style="font-size:17px;max-width:860px;">
+      Odoo&nbsp;19 Community ships the <em>scaffolding</em> for dark mode &mdash; the
+      per-component dark stylesheets and the dark asset bundle &mdash; but not the dark
+      base palette that makes them work. Out of the box, that bundle compiles with the
+      same light background as the normal one.
+    </p>
+    <p style="font-size:17px;max-width:860px;">
+      OdooPlusStyle supplies the missing palette, so the bundle <strong>compiles</strong>
+      dark rather than being painted over afterwards. That is the only way to reach the
+      greys Odoo bakes into its compiled CSS as fixed values. Page backgrounds, form
+      sheets, lists, dialogs and dropdown menus all follow.
+    </p>
+  </div>
+
+  <!-- ============================ SCHEMES =========================== -->
+  <div style="padding:8px 32px 40px;">
+    <div style="display:table;width:100%;border-spacing:16px 0;">
+      <div style="display:table-cell;width:33%;background:#1a2b4a;color:#fff;padding:26px;border-radius:8px;vertical-align:top;">
+        <h3 style="margin:0 0 8px;font-size:20px;color:#fff;">Navy</h3>
+        <p style="margin:0;color:#c0cee5;font-size:15px;">Deep navy surfaces with a blue accent ramp.</p>
+      </div>
+      <div style="display:table-cell;width:33%;background:#0b1120;color:#fff;padding:26px;border-radius:8px;vertical-align:top;">
+        <h3 style="margin:0 0 8px;font-size:20px;color:#fff;">Midnight</h3>
+        <p style="margin:0;color:#c0cee5;font-size:15px;">A near-black edition of the same family.</p>
+      </div>
+      <div style="display:table-cell;width:33%;background:#f2f5fa;color:#1a2b4a;padding:26px;border-radius:8px;vertical-align:top;border:1px solid #c0cee5;">
+        <h3 style="margin:0 0 8px;font-size:20px;color:#1a2b4a;">Odoo Purple</h3>
+        <p style="margin:0;color:#4e5c7a;font-size:15px;">The original light interface, kept as an option.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================== SCREENSHOT 1 ======================== -->
+  <div style="padding:24px 32px;">
+    <h2 style="font-size:30px;color:#1a2b4a;margin:0 0 8px;font-weight:700;">Every user picks their own look</h2>
+    <p style="font-size:17px;max-width:860px;">
+      A new <strong>Appearance</strong> tab in <em>My Preferences</em>. Nothing here is
+      global &mdash; one person switching to Midnight or moving the panel to the right
+      never touches anyone else&rsquo;s session.
+    </p>
+    <img src="appearance_preferences.png" alt="Appearance tab in My Preferences showing colour scheme, app panel side and interface font upload" style="width:100%;max-width:900px;border-radius:8px;border:1px solid #c0cee5;margin:16px 0;"/>
+  </div>
+
+  <!-- ============================= FONT ============================= -->
+  <div style="padding:8px 32px 32px;">
+    <div style="background:#f2f5fa;border-left:4px solid #2d4470;padding:26px 28px;border-radius:6px;max-width:900px;">
+      <h3 style="margin:0 0 10px;font-size:22px;color:#1a2b4a;">Upload your own interface font</h3>
+      <p style="margin:0 0 10px;font-size:16px;">
+        Drop in a <code>.woff2</code>, <code>.woff</code>, <code>.ttf</code> or
+        <code>.otf</code> file and the whole backend renders in it &mdash; for that user
+        only. Use your corporate typeface, or a higher-legibility face for staff who need
+        one, without touching the database or a single line of SCSS.
+      </p>
+      <p style="margin:0;font-size:15px;color:#4e5c7a;">
+        Icon fonts are preserved, so glyphs never degrade into letters. Leave the field
+        empty to fall back to the Odoo default.
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================== SCREENSHOT 2 ======================== -->
+  <div style="padding:24px 32px;">
+    <h2 style="font-size:30px;color:#1a2b4a;margin:0 0 8px;font-weight:700;">A left app rail, not a top bar</h2>
+    <p style="font-size:17px;max-width:860px;">
+      A 56&nbsp;px rail of app icons replaces the navbar on desktop. Hovering expands it
+      to 260&nbsp;px <strong>over</strong> the content, so nothing on the page reflows as
+      the pointer moves in and out. Dock it left or right to taste.
+    </p>
+    <img src="app_rail_right.png" alt="The collapsed app rail docked to the right edge of the screen" style="width:100%;max-width:900px;border-radius:8px;border:1px solid #c0cee5;margin:16px 0;"/>
+  </div>
+
+  <!-- ========================== SCREENSHOT 3 ======================== -->
+  <div style="padding:24px 32px;">
+    <h2 style="font-size:30px;color:#1a2b4a;margin:0 0 8px;font-weight:700;">Cascading menus that behave</h2>
+    <p style="font-size:17px;max-width:860px;">
+      Menus fold and unfold on an explicit click &mdash; never on hover, never on their
+      own. Grouping headings such as <em>Operations</em> or <em>Products</em> carry no
+      action, so they render as quiet labels instead of toggles that look clickable and
+      do nothing. Messages, activities and the user menu sit at the foot of the rail as a
+      standard Odoo systray strip.
+    </p>
+    <img src="app_rail_menus.png" alt="The expanded app rail showing Inventory unfolded into its cascading menu sections" style="width:100%;max-width:900px;border-radius:8px;border:1px solid #c0cee5;margin:16px 0;"/>
+  </div>
+
+  <!-- ============================ FEATURES ========================== -->
+  <div style="padding:32px;">
+    <h2 style="font-size:30px;color:#1a2b4a;margin:0 0 20px;font-weight:700;">At a glance</h2>
+    <div style="display:table;width:100%;border-spacing:16px;">
+      <div style="display:table-row;">
+        <div style="display:table-cell;width:50%;background:#f2f5fa;padding:22px;border-radius:8px;vertical-align:top;">
+          <h4 style="margin:0 0 6px;color:#1a2b4a;font-size:18px;">Three colour schemes</h4>
+          <p style="margin:0;font-size:15px;">Navy, Midnight and the original Odoo Purple, switchable per user.</p>
+        </div>
+        <div style="display:table-cell;width:50%;background:#f2f5fa;padding:22px;border-radius:8px;vertical-align:top;">
+          <h4 style="margin:0 0 6px;color:#1a2b4a;font-size:18px;">Custom interface font</h4>
+          <p style="margin:0;font-size:15px;">Upload woff2, woff, ttf or otf; applies to that user&rsquo;s whole backend.</p>
+        </div>
+      </div>
+      <div style="display:table-row;">
+        <div style="display:table-cell;background:#f2f5fa;padding:22px;border-radius:8px;vertical-align:top;">
+          <h4 style="margin:0 0 6px;color:#1a2b4a;font-size:18px;">Panel left or right</h4>
+          <p style="margin:0;font-size:15px;">Dock the rail to either edge; the layout mirrors cleanly.</p>
+        </div>
+        <div style="display:table-cell;background:#f2f5fa;padding:22px;border-radius:8px;vertical-align:top;">
+          <h4 style="margin:0 0 6px;color:#1a2b4a;font-size:18px;">Mobile untouched</h4>
+          <p style="margin:0;font-size:15px;">Below the md breakpoint Odoo&rsquo;s own navbar and burger menu take over.</p>
+        </div>
+      </div>
+      <div style="display:table-row;">
+        <div style="display:table-cell;background:#f2f5fa;padding:22px;border-radius:8px;vertical-align:top;">
+          <h4 style="margin:0 0 6px;color:#1a2b4a;font-size:18px;">No flash of the wrong theme</h4>
+          <p style="margin:0;font-size:15px;">Settings ride in with the session, so the theme lands on the first frame.</p>
+        </div>
+        <div style="display:table-cell;background:#f2f5fa;padding:22px;border-radius:8px;vertical-align:top;">
+          <h4 style="margin:0 0 6px;color:#1a2b4a;font-size:18px;">One dependency</h4>
+          <p style="margin:0;font-size:15px;">Depends on <code>web</code> alone &mdash; no business module, no Enterprise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================= NOTES ============================ -->
+  <div style="padding:8px 32px 48px;">
+    <h2 style="font-size:24px;color:#1a2b4a;margin:0 0 12px;font-weight:700;">Good to know</h2>
+    <ul style="font-size:16px;max-width:860px;padding-left:20px;">
+      <li style="margin-bottom:8px;">The brand accent is recompiled at SCSS level, which applies per database. The light/dark choice, panel side and font remain per user.</li>
+      <li style="margin-bottom:8px;">Navy and Midnight share one compiled dark bundle: they differ in rail and menu tint, while the page surfaces behind them are common to both.</li>
+      <li style="margin-bottom:8px;">After installing or upgrading, hard-refresh the browser &mdash; Odoo caches asset bundles per URL.</li>
+    </ul>
+  </div>
+
+  <div style="background:#1a2b4a;color:#c0cee5;padding:28px 32px;text-align:center;border-radius:8px;font-size:15px;">
+    Odoo 19.0 Community &nbsp;&middot;&nbsp; OPL-1 &nbsp;&middot;&nbsp; EGStars
+  </div>
+
+</section>

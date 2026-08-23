@@ -1,0 +1,38 @@
+// =====================================================================
+//  Dark palette for the backend.
+//
+//  PREPENDED to web.assets_web_dark, so it lands before that bundle's
+//  ('include', 'web.assets_web') and therefore before every !default in
+//  Odoo's primary_variables.scss AND before this module's own brand file.
+//  Plain assignments here win the whole chain, so the bundle COMPILES
+//  dark rather than being repainted afterwards -- which is the only way
+//  to reach the greys Odoo bakes into rules as literals.
+//
+//  Odoo 19 Community ships the dark-mode scaffold (the *.dark.scss
+//  component patches and the assets_web_dark bundle) but NOT a dark base
+//  palette -- its dark bundle compiles with the same #f8f9fa body as the
+//  light one. This file is that missing palette.
+//
+//  Which bundle a user receives is decided by ir.http.color_scheme(),
+//  overridden in models/ir_http.py from their ops_color_scheme field.
+// =====================================================================
+
+// The grey ramp inverts: 100 becomes the darkest surface, 900 the
+// lightest text. Everything Odoo derives from these follows.
+$o-gray-100: #121826;
+$o-gray-200: #1a2233;
+$o-gray-300: #263049;
+$o-gray-400: #36425c;
+$o-gray-500: #4e5c7a;
+$o-gray-600: #8290a8;
+$o-gray-700: #aab5c7;
+$o-gray-800: #ced6e2;
+$o-gray-900: #eef2f8;
+
+// Sheets, cards and view grounds sit slightly above the body.
+$o-view-background-color: #192132;
+
+// The accent lifts on dark: #2d4470 is legible on white but muddy on a
+// dark ground, so the dark bundle takes a lighter step of the same ramp.
+$o-community-color: #5c7bb8;
+$o-enterprise-color: #5c7bb8;

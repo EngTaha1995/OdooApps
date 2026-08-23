@@ -1,0 +1,175 @@
+// =====================================================================
+//  Runtime tokens for the dark bundle.
+//
+//  Appended to web.assets_web_dark (after the include), so it overrides
+//  the CSS custom properties theme.scss publishes for the light bundle.
+//  Those defaults assume a white page -- row hover at #f2f5fa and a
+//  #c0cee5 border are invisible on a dark ground.
+// =====================================================================
+
+:root {
+    // Surfaces now sit ABOVE the page rather than below it.
+    --ops-surface-hover: #{rgba(#fff, .05)};
+    --ops-surface-selected: #{rgba(#fff, .10)};
+    --ops-border: #{rgba(#fff, .14)};
+
+    // Accent lifts to stay legible against the dark ground.
+    --ops-accent: #5c7bb8;
+    --ops-accent-hover: #7590c8;
+    --ops-accent-active: #8da5cf;
+
+    // Menus lift slightly off the body instead of being the darkest thing
+    // on screen, which is what read as "a hole" on a light page.
+    --ops-menu-bg: #1c2537;
+    --ops-menu-hover-bg: #2a3550;
+    --ops-menu-active-bg: #36456a;
+}
+
+// =====================================================================
+//  Corrections for rules that pin light-mode colours as literals.
+//
+//  Odoo 19 Community's dark scaffold does not cover these: they hardcode
+//  #000000 text or a white ground instead of deriving from $o-main-text-
+//  color / $o-view-background-color, so recompiling the palette never
+//  reaches them. Each needs naming. Dark bundle only.
+// =====================================================================
+
+// List column headers: `.o_list_renderer .o_list_table thead th` sets
+// `color: #000000` outright -- black on the dark header ground.
+.o_list_renderer .o_list_table thead th,
+.o_list_renderer .o_list_table thead th > div,
+.o_list_renderer .o_list_table thead th span {
+    color: var(--body-color);
+}
+
+// Optional-column toggle and sort carets ride along in the header.
+.o_list_renderer .o_list_table thead th .o_optional_columns_dropdown_toggle,
+.o_list_renderer .o_list_table thead th i {
+    color: var(--body-color);
+}
+
+// Menu and popover surfaces.
+//
+// !important is deliberate. These panels are painted from several places
+// (Bootstrap's --dropdown-bg, Odoo's .bg-view utility applied to the panel
+// itself, per-component overrides), and which one wins varies by widget.
+// Pinning the surface here is what stops individual menus coming back
+// white; the alternative is chasing each origin separately.
+.dropdown-menu,
+.o-dropdown--menu,
+.o_popover {
+    background-color: var(--ops-menu-bg) !important;
+    color: var(--ops-menu-fg);
+    border-color: var(--ops-menu-border);
+
+    // Disabled entries were mid-grey for a white ground and vanish on dark.
+    .dropdown-item:disabled,
+    .dropdown-item.disabled,
+    .o-dropdown-item.disabled {
+        color: #{rgba(#fff, .38)} !important;
+    }
+}
+
+// Popover headers/bodies carry their own light grounds.
+.o_popover .popover-header,
+.o_popover .popover-body {
+    background-color: transparent;
+    color: var(--ops-menu-fg);
+}
+
+// --- Settings screens ---------------------------------------------------
+// Four rules on the settings views pin #000000/black outright. The selected
+// app in the left tab strip is the visible one: black label on the dark
+// highlight. Each is named because none derives from the text colour.
+.o_base_settings_view .o_form_renderer .o_setting_container {
+    .settings_tab .tab:hover,
+    .settings_tab .tab.selected {
+        color: var(--body-color);
+    }
+
+    // Search highlight: black on a yellow chip is correct, but Odoo applies
+    // it as bare `color: black` with no ground of its own here.
+    .settings .highlighter {
+        color: var(--body-color);
+    }
+}
+
+// Optional-field checkbox labels on any form, settings included.
+.o_form_view .o_checkbox_optional_field > .o_form_label {
+    color: var(--body-color);
+}
+
+// Safety net for the settings pane: section titles and setting labels
+// inherit rather than falling back to a light-mode literal.
+.o_base_settings_view {
+    .o_setting_box .o_form_label,
+    .o_horizontal_separator,
+    h2 {
+        color: var(--body-color);
+    }
+}
+
+// --- Dialogs and notebook tabs -------------------------------------------
+// These are variable-driven rather than literal, but the variables
+// themselves carry light-mode values that the dark palette never reaches:
+//
+//   --nav-tabs-link-active-bg  = #FFFFFF  (hardcoded white)
+//   --nav-link-color           = var(--link-color)  (dim blue on dark)
+//   --modal-color              = empty, so the title only inherits
+//
+// SCSS variables resolve here because this file compiles inside the same
+// bundle, so the dark greys can be referenced directly.
+:root {
+    // The active tab should read as the sheet it belongs to, not a white chip.
+    --nav-tabs-link-active-bg: #{$o-view-background-color};
+    --nav-tabs-link-active-color: #{$o-gray-900};
+    --nav-tabs-border-color: #{rgba(#fff, .14)};
+
+    // Inactive tabs: legible, but still recessive against the active one.
+    --nav-link-color: #{rgba($o-gray-900, .65)};
+    --nav-link-hover-color: #{$o-gray-900};
+
+    --modal-color: #{$o-gray-900};
+}
+
+// Dialog titles inherit from an empty --modal-color, so name them.
+.modal-content .modal-title,
+.modal-content .modal-header,
+.o_dialog .modal-title {
+    color: var(--body-color);
+}
+
+// Notebook tabs inside forms and dialogs.
+.o_notebook .nav-tabs .nav-link,
+.o_form_view .o_notebook .nav-link {
+    color: var(--nav-link-color);
+
+    &.active {
+        background-color: #{$o-view-background-color};
+        color: #{$o-gray-900};
+    }
+}
+
+// --- Record titles and emphasis text -------------------------------------
+// `.o_form_view .oe_title` pins color: #000000, which is the record name at
+// the head of every form -- "Administrator" on the preferences dialog.
+.o_form_view .oe_title,
+.o_form_view .oe_title h1,
+.o_form_view .oe_title input,
+.o_form_view .oe_title .o_input {
+    color: var(--body-color);
+}
+
+// --emphasis-color is #000000 globally. Bootstrap feeds it into .text-emphasis
+// and several component defaults (it was also the source of the unreadable
+// active notebook tab), so correcting it here fixes a family of cases rather
+// than one selector.
+:root {
+    --emphasis-color: #{$o-gray-900};
+    --emphasis-color-rgb: 238, 242, 248;
+}
+
+// Side-panel inputs carry their own light-mode literal.
+.o-sidePanel .o_input {
+    color: var(--body-color);
+}
