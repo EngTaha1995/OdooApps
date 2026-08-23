@@ -20,8 +20,8 @@ Backend restyling, independent of any business module.
     'maintainer': 'egstars',
     'version': '1.1',
     'category': 'Theme/Backend',
-    'Price':4.99,
-    'currency':'USD'
+    'price': 4.99,
+    'currency': 'USD',
     # Community-only, and deliberately just 'web'. user_menu.scss styles a
     # mail component (.o-mail-ImStatusDropdown) but purely by CSS selector,
     # so it degrades to a no-op when mail is absent rather than needing it.
