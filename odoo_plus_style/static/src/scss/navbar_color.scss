@@ -1,0 +1,60 @@
+// =====================================================================
+//  Mobile navbar recolor: navy blue instead of the default purple.
+//  Colors the whole bar AND the app menu items in their default state,
+//  not only on hover.
+// =====================================================================
+
+// Values come from theme.scss so the mobile navbar follows the scheme.
+$ops-navy: var(--ops-rail-bg, #1a2b4a);
+$ops-navy-hover: var(--ops-rail-bg-hover, #2d4470);
+
+.o_main_navbar {
+    background-color: $ops-navy !important;
+    border-bottom-color: $ops-navy !important;
+
+    // Every direct interactive element in the bar: default (non-hover) state.
+    // Odoo applies a purple background on menu entries via these classes, so
+    // we override the background to navy and text to white here.
+    .o_menu_brand,
+    .o_nav_entry,
+    .o_menu_sections > *,
+    .o_menu_sections .dropdown-toggle,
+    .o_navbar_apps_menu > .dropdown-toggle,
+    .o_menu_systray > *,
+    .o_menu_systray .dropdown-toggle {
+        background-color: $ops-navy !important;
+        color: #ffffff !important;
+    }
+
+    // Icons inherit white
+    .o_menu_systray i,
+    .o_navbar_apps_menu i {
+        color: #ffffff !important;
+    }
+
+    // Hover / active / open states -> slightly lighter navy (not purple)
+    .o_menu_brand:hover,
+    .o_nav_entry:hover,
+    .o_nav_entry.active,
+    .o_menu_sections > *:hover,
+    .o_menu_sections .dropdown-toggle:hover,
+    .o_menu_sections .show > .dropdown-toggle,
+    .o_navbar_apps_menu > .dropdown-toggle:hover,
+    .o_menu_systray > *:hover,
+    .o_menu_systray .dropdown-toggle:hover,
+    .o_menu_systray .show > .dropdown-toggle {
+        background-color: $ops-navy-hover !important;
+        color: #ffffff !important;
+    }
+}
+
+// ---------------------------------------------------------------------
+// The left app rail replaces the navbar apps dropdown on desktop, so hide
+// the grid button there. Kept visible below md, where the rail is hidden
+// and the stock burger menu handles navigation.
+// ---------------------------------------------------------------------
+@include media-breakpoint-up(md) {
+    .o_main_navbar .o_navbar_apps_menu {
+        display: none !important;
+    }
+}

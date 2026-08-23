@@ -1,0 +1,94 @@
+// =====================================================================
+//  Navy styling for the user dropdown.
+//
+//  The presence submenu (Online / Away / Do Not Disturb / Offline) is a
+//  mutually exclusive choice but Odoo renders it as plain dropdown items
+//  with a purple .active highlight. Give each option a real radio.
+//
+//  Menus sit on the dark navy ground (theme.scss), so the radio is drawn
+//  for a dark surface: an empty ring when unselected. A white-filled circle
+//  would read as selected against navy, which is the opposite of the truth.
+// =====================================================================
+
+// Drawn from the shared ramp (primary_variables.scss) so the radio tracks
+// the colour scheme instead of pinning its own navy.
+$ops-um-menu-bg: var(--ops-menu-bg, #{$ops-navy-800});
+$ops-um-selected-bg: var(--ops-menu-active-bg, #{$ops-navy-500});
+$ops-um-hover-bg: var(--ops-menu-hover-bg, #{$ops-navy-600});
+$ops-um-mark: var(--ops-menu-fg-strong, #ffffff);
+$ops-um-ring: #{rgba(#fff, .45)};
+
+// Geometry is pinned here rather than inherited, so the radio can be
+// offset to the exact centre of the first line even on the two-line
+// "Do Not Disturb" entry.
+$ops-um-font-size: .875rem;
+$ops-um-line-height: 1.5;
+$ops-um-pad-y: .35rem;
+$ops-um-radio: 14px;
+
+.o-mail-ImStatusDropdown {
+    .dropdown-item {
+        position: relative;
+        font-size: $ops-um-font-size;
+        line-height: $ops-um-line-height;
+        padding-top: $ops-um-pad-y;
+        padding-bottom: $ops-um-pad-y;
+        padding-left: 2.4rem;
+
+        // The radio itself.
+        &::before {
+            content: "";
+            position: absolute;
+            left: .9rem;
+            // top padding + half the leftover space in the first line box
+            top: calc(#{$ops-um-pad-y} + (#{$ops-um-font-size} * #{$ops-um-line-height} - #{$ops-um-radio}) / 2);
+            width: $ops-um-radio;
+            height: $ops-um-radio;
+            border: 2px solid $ops-um-ring;
+            border-radius: 50%;
+            background-color: transparent;
+            transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+        }
+
+        &:hover::before {
+            border-color: $ops-um-mark;
+        }
+
+        // Selected: navy ring with a navy dot punched out by an inset ring.
+        &.active {
+            background-color: $ops-um-selected-bg;
+            color: inherit;
+
+            // Outer ring, a gap punched in the menu ground, then a solid
+            // centre -- a real radio rather than a filled disc.
+            &::before {
+                border-color: $ops-um-mark;
+                background-color: $ops-um-mark;
+                box-shadow: inset 0 0 0 2px $ops-um-menu-bg;
+            }
+        }
+
+        // The two-line Do Not Disturb helper text should clear the radio.
+        .small {
+            margin-top: .1rem;
+        }
+    }
+}
+
+// Recolor the rest of the user dropdown away from Odoo purple.
+.o_user_menu {
+    .dropdown-item.active,
+    .dropdown-item:active {
+        background-color: $ops-um-selected-bg;
+        color: inherit;
+    }
+
+    .dropdown-toggle:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, .5);
+        outline-offset: -2px;
+    }
+
+    .o_user_avatar {
+        border: 2px solid rgba(255, 255, 255, .35);
+    }
+}

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+  <!-- ================================================================
+       The rail. Hidden below md, where the stock navbar takes over.
+       ================================================================ -->
+  <t t-name="odoo_plus_style.AppSidebar">
+    <div class="ops_app_sidebar d-none d-md-flex d-print-none flex-column"
+         t-att-class="{ 'ops_expanded': state.expanded }"
+         t-on-mouseenter="() => this.state.expanded = true"
+         t-on-mouseleave="() => this.state.expanded = false">
+
+      <!-- Header strip -->
+      <div class="ops_sidebar_brand d-flex align-items-center flex-shrink-0">
+        <span class="ops_sidebar_brand_mark d-flex align-items-center justify-content-center flex-shrink-0">
+          <i class="oi oi-apps" aria-hidden="true"/>
+        </span>
+        <span class="ops_sidebar_label text-truncate fw-bold">Apps</span>
+      </div>
+
+      <!-- Cascading menu tree -->
+      <nav class="ops_sidebar_nav flex-grow-1 overflow-y-auto overflow-x-hidden"
+           aria-label="Applications">
+        <ul class="list-unstyled mb-0">
+          <t t-foreach="apps" t-as="app" t-key="app.id">
+            <t t-call="odoo_plus_style.AppSidebar.Node">
+              <t t-set="node" t-value="app"/>
+              <t t-set="depth" t-value="0"/>
+              <t t-set="isApp" t-value="true"/>
+            </t>
+          </t>
+        </ul>
+      </nav>
+
+      <!-- Foot of the rail: who you are, plus the standard Odoo systray
+           elements. Both ride the same hover that expands the rail, so the
+           systray gets the horizontal 46px strip those components were
+           written for instead of being squeezed into a 56px column. Their
+           dropdowns portal to <body>, so the rail's overflow never clips
+           them. -->
+      <div class="ops_sidebar_user flex-shrink-0">
+        <div class="ops_user_identity d-flex align-items-center" t-att-title="userName">
+          <span class="ops_app_icon d-flex align-items-center justify-content-center flex-shrink-0">
+            <img class="ops_user_avatar rounded" t-att-src="avatarUrl" t-att-alt="userName"/>
+          </span>
+          <span class="ops_sidebar_label text-truncate flex-grow-1" t-esc="userName"/>
+        </div>
+
+        <div class="ops_user_systray o_main_navbar">
+          <div class="o_menu_systray d-flex align-items-center justify-content-around"
+               role="menu">
+            <t t-foreach="systrayItems" t-as="item" t-key="item.key">
+              <ErrorHandler onError="error => this.handleItemError(error, item)">
+                <t t-component="item.Component" t-props="item.props"/>
+              </ErrorHandler>
+            </t>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </t>
+
+  <!-- ================================================================
+       One node of the cascade. Recurses for its own children, so every
+       level folds independently. Parents toggle, leaves navigate.
+       ================================================================ -->
+  <t t-name="odoo_plus_style.AppSidebar.Node">
+    <t t-set="children" t-value="childrenOf(node)"/>
+    <t t-set="isGroupHeader" t-value="isSectionHeader(node)"/>
+    <t t-set="canCascade" t-value="isCascadable(node)"/>
+    <t t-set="isOpened" t-value="isOpen(node)"/>
+    <li class="ops_node" t-att-class="{ 'ops_node_app': isApp }">
+
+      <!-- A grouping header has nothing to navigate to, so it is inert: no
+           link, no caret, no toggle. Its children sit directly beneath it. -->
+      <div t-if="isGroupHeader"
+           class="ops_section_group text-truncate"
+           t-att-style="'padding-left: ' + (16 + depth * 14) + 'px;'"
+           t-att-data-menu-xmlid="node.xmlid"
+           t-esc="node.name"/>
+
+      <a t-else=""
+         class="ops_node_link d-flex align-items-center text-decoration-none"
+         t-att-class="{ 'ops_active': isApp and isActiveApp(node), 'ops_open': isOpened }"
+         t-att-style="isApp ? undefined : 'padding-left: ' + (16 + depth * 14) + 'px;'"
+         t-att-href="hrefOf(node)"
+         t-att-title="node.name"
+         t-att-data-menu-xmlid="node.xmlid"
+         t-att-aria-expanded="canCascade ? (isOpened ? 'true' : 'false') : undefined"
+         t-on-click.prevent="() => this.onNodeClick(node)">
+
+        <span t-if="isApp"
+              class="ops_app_icon d-flex align-items-center justify-content-center flex-shrink-0">
+          <t t-set="icon" t-value="iconOf(node)"/>
+          <img t-if="icon.isImage" t-att-src="icon.src" t-att-alt="node.name"/>
+          <i t-else="" t-att-class="icon.iconClass" t-att-style="icon.style" aria-hidden="true"/>
+        </span>
+
+        <span class="ops_sidebar_label text-truncate flex-grow-1" t-esc="node.name"/>
+
+        <!-- Caret only where a click actually folds something. -->
+        <span t-if="canCascade"
+              class="ops_caret d-flex align-items-center justify-content-center flex-shrink-0"
+              t-att-class="{ 'ops_caret_open': isOpened }">
+          <i class="fa fa-angle-right" aria-hidden="true"/>
+        </span>
+      </a>
+
+      <!-- Cascadable nodes reveal children on toggle; a group header always
+           shows its own, gated only by whichever app above it is open. -->
+      <ul t-if="children.length and (isGroupHeader or isOpened)"
+          class="ops_children list-unstyled mb-0">
+        <t t-foreach="children" t-as="child" t-key="child.id">
+          <t t-call="odoo_plus_style.AppSidebar.Node">
+            <t t-set="node" t-value="child"/>
+            <t t-set="depth" t-value="depth + 1"/>
+            <t t-set="isApp" t-value="false"/>
+          </t>
+        </t>
+      </ul>
+    </li>
+  </t>
+
+  <!-- ================================================================
+       Hide the top navbar on desktop. It still renders below md, where
+       the rail is hidden and the burger menu is the only navigation.
+       NavBar subscribes to the ui service, so this stays correct across
+       window resizes.
+       ================================================================ -->
+  <t t-name="odoo_plus_style.NavBarDesktopHidden" t-inherit="web.NavBar" t-inherit-mode="extension">
+    <xpath expr="//nav[hasclass('o_main_navbar')]" position="attributes">
+      <attribute name="t-if">this.ui.isSmall</attribute>
+    </xpath>
+  </t>
+
+</templates>

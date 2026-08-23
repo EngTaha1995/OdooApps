@@ -1,0 +1,44 @@
+<odoo>
+
+    <!-- Appearance settings on the "My Preferences" dialog. -->
+    <record id="view_users_form_simple_modif_ops_appearance" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.ops.appearance</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='preferences_page']" position="after">
+                <page string="Appearance" name="ops_appearance_page">
+                    <group>
+                        <group string="Colour Scheme">
+                            <field name="ops_color_scheme"
+                                   widget="radio"
+                                   readonly="0"
+                                   nolabel="1"/>
+                        </group>
+                        <group string="App Panel">
+                            <field name="ops_panel_position"
+                                   widget="radio"
+                                   readonly="0"
+                                   nolabel="1"/>
+                        </group>
+                        <group string="Interface Font">
+                            <field name="ops_ui_font_filename" invisible="1"/>
+                            <field name="ops_ui_font"
+                                   widget="binary"
+                                   filename="ops_ui_font_filename"
+                                   readonly="0"
+                                   nolabel="1"/>
+                            <div colspan="2" class="text-muted small">
+                                Upload a <b>.woff2</b>, <b>.woff</b>, <b>.ttf</b> or
+                                <b>.otf</b> file to use it across the whole backend.
+                                Leave empty for the default font.
+                                Reload the page after saving to see the change.
+                            </div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

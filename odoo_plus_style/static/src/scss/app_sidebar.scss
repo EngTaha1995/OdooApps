@@ -1,0 +1,297 @@
+// =====================================================================
+//  Odoo Plus Style left app rail.
+//
+//  Collapsed it is a 56px strip of app icons pinned to the left edge.
+//  On hover it widens to 260px and overlays the content (the content is
+//  permanently offset by the collapsed width only, so nothing reflows
+//  while the pointer moves in and out).
+// =====================================================================
+
+$ops-rail-collapsed: 56px;
+$ops-rail-expanded: 260px;
+// Values come from theme.scss so the rail follows the colour scheme.
+$ops-rail-bg: var(--ops-rail-bg, #1a2b4a);
+$ops-rail-bg-hover: var(--ops-rail-bg-hover, #2d4470);
+$ops-rail-bg-active: var(--ops-rail-bg-active, #3d5a94);
+$ops-rail-fg: #ffffff;
+$ops-rail-fg-muted: rgba(255, 255, 255, .62);
+$ops-rail-border: rgba(255, 255, 255, .08);
+$ops-rail-zindex: 1035;         // over the navbar, under Bootstrap modals
+$ops-rail-speed: .18s;
+
+// --- Offset the whole webclient by the collapsed width ---------------
+// Only from md up: below that the rail is hidden and the stock burger
+// menu takes over. The offset is always the COLLAPSED width, so expanding
+// on hover overlays the content instead of reflowing it.
+@include media-breakpoint-up(md) {
+    .o_web_client {
+        padding-left: $ops-rail-collapsed;
+    }
+
+    // Docked right instead: mirror the offset. data-ops-panel sits on <html>
+    // and .o_web_client on <body>, hence the descendant selector.
+    [data-ops-panel="right"] .o_web_client {
+        padding-left: 0;
+        padding-right: $ops-rail-collapsed;
+    }
+}
+
+// Panel docked to the right edge.
+[data-ops-panel="right"] .ops_app_sidebar {
+    left: auto;
+    right: 0;
+
+    // Accent bar and nesting indents flip with the panel.
+    .ops_node_app > .ops_node_link.ops_active::before {
+        left: auto;
+        right: 0;
+    }
+}
+
+.ops_app_sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: $ops-rail-collapsed;
+    z-index: $ops-rail-zindex;
+    background-color: $ops-rail-bg;
+    color: $ops-rail-fg;
+    overflow: hidden;
+    transition: width $ops-rail-speed ease-in-out, box-shadow $ops-rail-speed ease-in-out;
+
+    &.ops_expanded {
+        width: $ops-rail-expanded;
+        box-shadow: 0 0 24px rgba(0, 0, 0, .35);
+    }
+
+    // Text labels: present in the DOM at all times (so the width
+    // transition has something to reveal) but clipped while collapsed.
+    .ops_sidebar_label {
+        opacity: 0;
+        white-space: nowrap;
+        transition: opacity $ops-rail-speed ease-in-out;
+        pointer-events: none;
+    }
+
+    &.ops_expanded .ops_sidebar_label {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    // --- Header strip -------------------------------------------------
+    .ops_sidebar_brand {
+        height: 46px;   // lines up with the Odoo navbar
+        border-bottom: 1px solid $ops-rail-border;
+        gap: .5rem;
+
+        .ops_sidebar_brand_mark {
+            width: $ops-rail-collapsed;
+            height: 100%;
+            font-size: 1.15rem;
+        }
+
+        .ops_sidebar_label {
+            font-size: .95rem;
+            letter-spacing: .02em;
+        }
+    }
+
+    // --- Scroll area ----------------------------------------------------
+    .ops_sidebar_nav {
+        // Thin, unobtrusive scrollbar that only shows once expanded.
+        scrollbar-width: thin;
+        scrollbar-color: transparent transparent;
+
+        &::-webkit-scrollbar {
+            width: 6px;
+        }
+        &::-webkit-scrollbar-thumb {
+            background-color: transparent;
+            border-radius: 3px;
+        }
+    }
+
+    &.ops_expanded .ops_sidebar_nav {
+        scrollbar-color: rgba(255, 255, 255, .25) transparent;
+
+        &::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, .25);
+        }
+    }
+
+    // --- Cascade rows --------------------------------------------------
+    // One row style for every depth. App rows keep the icon gutter; nested
+    // rows are indented inline by the template.
+    .ops_node_link {
+        min-height: 38px;
+        padding-right: .25rem;
+        color: $ops-rail-fg-muted;
+        font-size: .85rem;
+        position: relative;
+        transition: background-color $ops-rail-speed ease-in-out,
+                    color $ops-rail-speed ease-in-out;
+
+        &:hover,
+        &:focus-visible {
+            background-color: $ops-rail-bg-hover;
+            color: $ops-rail-fg;
+        }
+
+        &:focus-visible {
+            outline: 2px solid rgba(255, 255, 255, .5);
+            outline-offset: -2px;
+        }
+    }
+
+    // App-level rows are taller, brighter and carry the icon.
+    .ops_node_app > .ops_node_link {
+        min-height: 44px;
+        padding-right: 0;
+        color: $ops-rail-fg;
+        font-size: .9rem;
+        font-weight: 500;
+
+        // Active app: lighter fill plus a left accent bar.
+        &.ops_active {
+            background-color: $ops-rail-bg-active;
+
+            &::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: 3px;
+                background-color: $ops-rail-fg;
+            }
+        }
+    }
+
+    .ops_app_icon {
+        width: $ops-rail-collapsed;
+        height: 44px;
+
+        img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        i {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            font-size: .8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+
+    // --- Fold/unfold caret ----------------------------------------------
+    .ops_caret {
+        width: 26px;
+        height: 26px;
+        margin-right: .3rem;
+        opacity: 0;
+        color: $ops-rail-fg-muted;
+        transition: transform $ops-rail-speed ease-in-out,
+                    opacity $ops-rail-speed ease-in-out;
+
+        &.ops_caret_open {
+            transform: rotate(90deg);
+        }
+    }
+
+    &.ops_expanded .ops_caret {
+        opacity: 1;
+    }
+
+    // --- Grouping headers --------------------------------------------------
+    // Inert labels, not toggles: styled to read as a caption so nobody tries
+    // to click them.
+    .ops_section_group {
+        padding-top: .5rem;
+        padding-bottom: .2rem;
+        padding-right: .75rem;
+        font-size: .68rem;
+        text-transform: uppercase;
+        letter-spacing: .07em;
+        color: $ops-rail-fg-muted;
+        cursor: default;
+        user-select: none;
+    }
+
+    // --- Nested levels ----------------------------------------------------
+    // Each level is slightly darker than its parent, so depth reads at a
+    // glance. Collapsed, the rail must never show orphaned menu text.
+    .ops_children {
+        background-color: rgba(0, 0, 0, .16);
+        display: none;
+    }
+
+    &.ops_expanded .ops_children {
+        display: block;
+    }
+
+    // --- Systray ------------------------------------------------------------
+    // Carries .o_main_navbar so systray items keep their own styling; here we
+    // only undo the horizontal-bar layout that class assumes.
+    // --- Foot of the rail -------------------------------------------------
+    .ops_sidebar_user {
+        margin-top: auto;   // pin to the bottom of the flex column
+        border-top: 1px solid $ops-rail-border;
+    }
+
+    .ops_user_identity {
+        min-height: 48px;
+        color: $ops-rail-fg;
+        font-size: .9rem;
+        font-weight: 500;
+    }
+
+    .ops_user_avatar {
+        width: 28px;
+        height: 28px;
+        object-fit: cover;
+    }
+
+    // The systray strip needs the rail's full expanded width to lay out, so
+    // it is revealed by the hover rather than clipped at 56px. Carries
+    // .o_main_navbar so each item keeps its native styling and the navbar
+    // height variable it sizes against.
+    .ops_user_systray.o_main_navbar {
+        display: none;
+        height: 46px;
+        min-height: 0;
+        padding: 0 .25rem;
+        border-top: 1px solid $ops-rail-border;
+        border-bottom: 0;
+
+        .o_menu_systray {
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &.ops_expanded .ops_user_systray.o_main_navbar {
+        display: flex;
+        align-items: center;
+    }
+}
+
+// Respect users who ask for reduced motion.
+@media (prefers-reduced-motion: reduce) {
+    .ops_app_sidebar,
+    .ops_app_sidebar * {
+        transition: none !important;
+    }
+}
+
+// The rail is not printed, so drop the offset it reserves.
+@media print {
+    .o_web_client {
+        padding-left: 0;
+    }
+}
