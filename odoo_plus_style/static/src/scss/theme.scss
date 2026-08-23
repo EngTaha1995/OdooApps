@@ -1,0 +1,212 @@
+// =====================================================================
+//  Runtime half of the appearance preferences.
+//
+//  The navy ramp lives in primary_variables.scss and is compiled in as the
+//  default, so "navy" needs no overrides here -- it only publishes the ramp
+//  as CSS variables and paints the surfaces Bootstrap drives through them:
+//  menus, buttons, list rows, tabs.
+//
+//  "odoo" layers the original purple back over those same surfaces.
+//
+//  data-ops-theme and data-ops-panel are written onto <html> by the
+//  ops_appearance service.
+// =====================================================================
+
+// The ramp, republished as CSS variables so runtime rules can reach it.
+:root {
+    --ops-navy-900: #{$ops-navy-900};
+    --ops-navy-800: #{$ops-navy-800};
+    --ops-navy-700: #{$ops-navy-700};
+    --ops-navy-600: #{$ops-navy-600};
+    --ops-navy-500: #{$ops-navy-500};
+    --ops-navy-400: #{$ops-navy-400};
+    --ops-navy-300: #{$ops-navy-300};
+    --ops-navy-200: #{$ops-navy-200};
+    --ops-navy-100: #{$ops-navy-100};
+    --ops-navy-50:  #{$ops-navy-50};
+
+    // Rail palette, consumed by app_sidebar.scss and navbar_color.scss.
+    --ops-rail-bg: #{$ops-navy-800};
+    --ops-rail-bg-hover: #{$ops-navy-600};
+    --ops-rail-bg-active: #{$ops-navy-500};
+
+    // Accent roles, so the rules below never hardcode a step.
+    --ops-accent: #{$ops-navy-600};
+    --ops-accent-hover: #{$ops-navy-700};
+    --ops-accent-active: #{$ops-navy-900};
+    --ops-surface-hover: #{$ops-navy-50};
+    --ops-surface-selected: #{$ops-navy-100};
+    --ops-border: #{$ops-navy-200};
+}
+
+// --- Menus -------------------------------------------------------------
+// NOTE: Odoo 19 compiles Bootstrap with an EMPTY $prefix, so the runtime
+// variables are --btn-bg / --dropdown-link-hover-bg / --primary, NOT the
+// stock --bs-* names. Overriding the --bs-* spellings compiles fine and
+// does nothing at all.
+//
+// Menus stay on a light ground with the ramp driving text, hover and
+// selection: the badges, status dots and form controls Odoo renders inside
+// menus stay legible that way. For solid-navy menus instead, set
+// --dropdown-bg to var(--ops-navy-800) and --dropdown-color to #fff here.
+.dropdown-menu,
+.o-dropdown--menu {
+    --dropdown-color: var(--ops-navy-900);
+    --dropdown-link-color: var(--ops-navy-900);
+    --dropdown-link-hover-bg: var(--ops-surface-hover);
+    --dropdown-link-hover-color: var(--ops-accent);
+    --dropdown-link-active-bg: var(--ops-surface-selected);
+    --dropdown-link-active-color: var(--ops-accent);
+    --dropdown-border-color: var(--ops-border);
+    --dropdown-header-color: var(--ops-navy-400);
+}
+
+// --- Buttons -----------------------------------------------------------
+// Per-variant --btn-* values are compiled from $primary, so the ramp has to
+// be re-stated here to control the hover and active degrees.
+.btn-primary {
+    --btn-bg: var(--ops-accent);
+    --btn-border-color: var(--ops-accent);
+    --btn-hover-bg: var(--ops-accent-hover);
+    --btn-hover-border-color: var(--ops-accent-hover);
+    --btn-active-bg: var(--ops-accent-active);
+    --btn-active-border-color: var(--ops-accent-active);
+    --btn-disabled-bg: var(--ops-navy-300);
+    --btn-disabled-border-color: var(--ops-navy-300);
+}
+
+.btn-secondary {
+    --btn-color: var(--ops-navy-900);
+    --btn-bg: var(--ops-navy-50);
+    --btn-border-color: var(--ops-border);
+    --btn-hover-bg: var(--ops-surface-selected);
+    --btn-hover-border-color: var(--ops-navy-300);
+    --btn-hover-color: var(--ops-navy-900);
+    --btn-active-bg: var(--ops-navy-200);
+    --btn-active-border-color: var(--ops-navy-300);
+}
+
+.btn-outline-primary {
+    --btn-color: var(--ops-accent);
+    --btn-border-color: var(--ops-accent);
+    --btn-hover-bg: var(--ops-accent);
+    --btn-hover-border-color: var(--ops-accent);
+    --btn-hover-color: #fff;
+    --btn-active-bg: var(--ops-accent-active);
+    --btn-active-border-color: var(--ops-accent-active);
+}
+
+// --- Selection surfaces -------------------------------------------------
+// List rows, notebook tabs and checked inputs, so "navy and its degrees"
+// reads consistently rather than only on buttons.
+.o_list_view .o_data_row.o_data_row_selected > td,
+.o_list_view tbody tr.table-info > td {
+    background-color: var(--ops-surface-selected) !important;
+}
+
+.o_list_view tbody tr:hover > td {
+    background-color: var(--ops-surface-hover);
+}
+
+.nav-tabs .nav-link.active,
+.o_notebook .nav-link.active {
+    color: var(--ops-accent);
+    border-bottom-color: var(--ops-accent);
+}
+
+.form-check-input:checked {
+    background-color: var(--ops-accent);
+    border-color: var(--ops-accent);
+}
+
+.form-control:focus,
+.form-select:focus,
+.o_input:focus {
+    border-color: var(--ops-navy-400);
+    box-shadow: 0 0 0 .2rem rgba(45, 68, 112, .18);
+}
+
+// --- Modules that hardcode the old purple -------------------------------
+// A few places pin #714b67 literally instead of deriving it from the brand
+// colour, so recolouring $o-brand-primary never reaches them. They have to be
+// named one by one. The o-spreadsheet rules live in a vendored, build-
+// generated stylesheet, so re-check these selectors after a version bump.
+// The :root prefix is load-bearing, not decoration. This module sorts before
+// `spreadsheet` in the bundle, so at equal specificity the core rule would
+// come later and win. :root adds one class-level step and settles it by
+// specificity instead, independent of asset ordering.
+:root .o-we-tablepicker .o-we-cell.active {
+    background-color: var(--ops-accent);
+}
+
+:root .o-spreadsheet {
+    .o-carousel-panel .o-carousel-preview.o-selected {
+        border-color: var(--ops-accent);
+    }
+
+    .o-carousel-header .o-carousel-tab:hover,
+    .o-carousel-header .o-carousel-tab.selected {
+        color: var(--ops-accent);
+    }
+}
+
+// --- Opt back out to Odoo purple ---------------------------------------
+// Only the CSS-variable-driven surfaces revert; colours Odoo compiled
+// statically stay navy. Navy is the fully-themed option by design.
+:root[data-ops-theme="odoo"] {
+    --ops-rail-bg: #5c4f6e;
+    --ops-rail-bg-hover: #71639e;
+    --ops-rail-bg-active: #8b7bb8;
+
+    --ops-accent: #71639e;
+    --ops-accent-hover: #5a4f7e;
+    --ops-accent-active: #443c62;
+    --ops-surface-hover: #f5f3f8;
+    --ops-surface-selected: #e8e4f0;
+    --ops-border: #d5cee1;
+
+    --primary: #71639e;
+    --primary-rgb: 113, 99, 158;
+    --link-color: #71639e;
+    --link-color-rgb: 113, 99, 158;
+    --link-hover-color: #5a4f7e;
+}
+
+// =====================================================================
+//  User-uploaded interface font.
+//
+//  Applied by inheritance from <body> plus the form controls that do not
+//  inherit. Icon fonts are restored explicitly afterwards: Odoo puts icon
+//  classes directly on buttons (e.g. <button class="btn fa fa-globe"/>),
+//  so a blanket rule on .btn would otherwise replace the glyphs with
+//  letters.
+// =====================================================================
+html.ops_custom_font {
+    body,
+    input,
+    select,
+    textarea,
+    button,
+    .btn,
+    .form-control,
+    .form-select,
+    .dropdown-menu,
+    .modal,
+    .o_notification {
+        font-family: "OpsUserFont", $font-family-sans-serif;
+    }
+
+    .fa,
+    .fa::before,
+    [class^="fa-"]::before,
+    [class*=" fa-"]::before {
+        font-family: "FontAwesome" !important;
+    }
+
+    .oi,
+    .oi::before,
+    [class^="oi-"]::before,
+    [class*=" oi-"]::before {
+        font-family: "odoo_ui_icons" !important;
+    }
+}

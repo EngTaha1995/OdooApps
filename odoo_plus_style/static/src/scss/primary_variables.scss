@@ -1,0 +1,35 @@
+// =====================================================================
+//  Navy palette, set at compile time.
+//
+//  This file is PREPENDED to web._assets_primary_variables so it lands
+//  before Odoo's own primary_variables.scss. Every colour there is
+//  declared with !default, so assigning here without !default wins and
+//  the whole derived palette is rebuilt in navy rather than purple --
+//  buttons, links, focus rings, required-field borders, badges, the
+//  chart accents, everything Odoo bakes into compiled CSS.
+//
+//  Recolouring at this level is the only way to reach those baked-in
+//  colours, so it is database-wide. The per-user radio in My Preferences
+//  layers CSS variables on top of it.
+// =====================================================================
+
+// --- The navy ramp -----------------------------------------------------
+// Nine steps so buttons, menus, borders and hover states can all be drawn
+// from one family instead of ad-hoc one-off colours.
+$ops-navy-900: #10192b;   // deepest -- pressed states
+$ops-navy-800: #1a2b4a;   // rail / navbar ground
+$ops-navy-700: #22375d;   // button hover
+$ops-navy-600: #2d4470;   // brand primary: buttons, links
+$ops-navy-500: #3d5a94;   // active rows
+$ops-navy-400: #5c7bb8;   // muted accents on dark
+$ops-navy-300: #8da5cf;   // borders on dark
+$ops-navy-200: #c0cee5;   // borders on light
+$ops-navy-100: #e2e9f4;   // selected rows on light
+$ops-navy-50:  #f2f5fa;   // hover rows on light
+
+// Both names are declared by Odoo Community's own primary_variables.scss
+// (as $o-community-color / $o-enterprise-color); setting the pair keeps the
+// brand consistent whichever one $o-brand-primary is derived from. Neither
+// implies an Enterprise dependency.
+$o-community-color: $ops-navy-600;
+$o-enterprise-color: $ops-navy-600;
