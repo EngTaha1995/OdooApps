@@ -1,0 +1,1756 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: hotel_patient_saas
+#: model:ir.model,name:hotel_patient_saas.model_x_hotel_room_type
+msgid "Hotel Room Type"
+msgstr "نوع الغرفة"
+
+#. module: hotel_patient_saas
+#: model:ir.model,name:hotel_patient_saas.model_x_hotel_room
+msgid "Hotel Room"
+msgstr "الغرفة"
+
+#. module: hotel_patient_saas
+#: model:ir.model,name:hotel_patient_saas.model_x_hotel_service
+msgid "Hotel Service"
+msgstr "الخدمة"
+
+#. module: hotel_patient_saas
+#: model:ir.model,name:hotel_patient_saas.model_x_hotel_appointment
+msgid "Patient Registration / Appointment"
+msgstr "تسجيل مريض / موعد"
+
+#. module: hotel_patient_saas
+#: model:ir.model,name:hotel_patient_saas.model_x_hotel_booking
+msgid "Hotel Booking"
+msgstr "الحجز الداخلي"
+
+#. module: hotel_patient_saas
+#: model:ir.model,name:hotel_patient_saas.model_x_hotel_booking_line
+msgid "Hotel Booking Service Line"
+msgstr "بند خدمة الحجز الداخلي"
+
+#. module: hotel_patient_saas
+#: model:ir.model,name:hotel_patient_saas.model_x_hotel_exam_type model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_exam_type__x_name model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_exam_type_id model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search
+msgid "Examination Type"
+msgstr "نوع الكشف"
+
+#. module: hotel_patient_saas
+#: model:ir.model,name:hotel_patient_saas.model_x_hotel_doctor_schedule model:ir.actions.act_window,name:hotel_patient_saas.action_doctor_schedule model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_doctor_schedule
+msgid "Doctor Working Hours"
+msgstr "مواعيد عمل الأطباء"
+
+#. module: hotel_patient_saas
+#: model:ir.model,name:hotel_patient_saas.model_x_hotel_busy_slot
+msgid "Doctor Booked Slot"
+msgstr "موعد محجوز للطبيب"
+
+#. module: hotel_patient_saas
+#: model:ir.model,name:hotel_patient_saas.model_x_hotel_cancel_request
+msgid "Registration Cancellation Request"
+msgstr "طلب إلغاء تسجيل"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room_type__x_name model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room__x_room_type_id model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_room_type_id model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_search model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_room_search
+msgid "Room Type"
+msgstr "نوع الغرفة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room_type__x_price model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room__x_price model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_room_price
+msgid "Price / Night"
+msgstr "السعر / الليلة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room_type__x_capacity
+msgid "Capacity (guests)"
+msgstr "السعة (أفراد)"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room_type__x_description model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_service__x_description model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document
+msgid "Description"
+msgstr "الوصف"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_service__x_name model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking_line__x_service_id model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_line_search
+msgid "Service"
+msgstr "الخدمة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_service__x_service_type
+msgid "Service Type"
+msgstr "نوع الخدمة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_service__x_price
+msgid "Price"
+msgstr "السعر"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room__x_name
+msgid "Room Number"
+msgstr "رقم الغرفة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room__x_floor model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_room_kanban
+msgid "Floor"
+msgstr "الطابق"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room__x_capacity
+msgid "Capacity"
+msgstr "السعة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room__x_state model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_state model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_state model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_insurance__x_state model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_search model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_insurance_search model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_room_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room__x_notes model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_notes model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_form model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_room_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_name model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_partner_id model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_partner_id model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking_line__x_partner_id model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search
+msgid "Portal Customer"
+msgstr "عميل البوابة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_user_id
+msgid "Responsible"
+msgstr "المسؤول"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_patient_name
+msgid "Patient Name"
+msgstr "اسم المريض"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_birth_date model:ir.model.fields,field_description:hotel_patient_saas.field_res_partner__x_birth_date
+msgid "Date of Birth"
+msgstr "تاريخ الميلاد"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_gender model:ir.model.fields,field_description:hotel_patient_saas.field_res_partner__x_gender
+msgid "Gender"
+msgstr "النوع"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_national_id model:ir.model.fields,field_description:hotel_patient_saas.field_res_partner__x_national_id
+msgid "ID / Passport No."
+msgstr "رقم الهوية / جواز السفر"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_phone
+msgid "Phone"
+msgstr "الهاتف"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_email
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_address
+msgid "Address"
+msgstr "العنوان"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_emergency_contact model:ir.model.fields,field_description:hotel_patient_saas.field_res_partner__x_emergency_contact
+msgid "Emergency Contact"
+msgstr "شخص للتواصل في الطوارئ"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_emergency_phone model:ir.model.fields,field_description:hotel_patient_saas.field_res_partner__x_emergency_phone
+msgid "Emergency Phone"
+msgstr "هاتف الطوارئ"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_medical_notes
+msgid "Medical Notes / Reason for Visit"
+msgstr "ملاحظات طبية / سبب الزيارة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_appointment_date model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search
+msgid "Appointment Date"
+msgstr "تاريخ الموعد"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_checkin_date
+msgid "Preferred Check-in"
+msgstr "تاريخ الدخول المفضل"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_checkout_date
+msgid "Preferred Check-out"
+msgstr "تاريخ الخروج المفضل"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_guests
+msgid "Guests"
+msgstr "عدد الأفراد"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_room_type_id
+msgid "Preferred Room Type"
+msgstr "نوع الغرفة المفضل"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_service_ids model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Requested Services"
+msgstr "الخدمات المطلوبة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_source model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search
+msgid "Source"
+msgstr "المصدر"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_internal_notes model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Internal Notes"
+msgstr "ملاحظات داخلية"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_appointment_id model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_busy_slot__x_appointment_id model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_cancel_request__x_appointment_id
+msgid "Registration"
+msgstr "التسجيل"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_patient_name
+msgid "Patient / Guest"
+msgstr "المريض / المرافق"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_room_id model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_search
+msgid "Room"
+msgstr "الغرفة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_checkin model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_search
+msgid "Check-in"
+msgstr "الدخول"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_checkout
+msgid "Check-out"
+msgstr "الخروج"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking_line__x_booking_id model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document
+msgid "Booking"
+msgstr "حجز داخلي"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking_line__x_date model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_busy_slot__x_date model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_line_search model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_cancel_request_list
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking_line__x_quantity model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_delivery_barcodes_document
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking_line__x_price model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking_line__x_subtotal
+msgid "Subtotal"
+msgstr "الإجمالي الفرعي"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking_line__x_state model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_line_search
+msgid "Booking Status"
+msgstr "حالة الحجز الداخلي"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_booking_ids model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room__x_booking_ids model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_graph
+msgid "Bookings"
+msgstr "الحجوزات الداخلية"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_booking_count
+msgid "Booking Count"
+msgstr "عدد الحجوزات الداخلية"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_service_line_ids model:ir.actions.act_window,name:hotel_patient_saas.action_service model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_services model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_form model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_line_graph model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_list
+msgid "Services"
+msgstr "الخدمات"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_nights model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_list
+msgid "Nights"
+msgstr "عدد الليالي"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_room_amount
+msgid "Accommodation Amount"
+msgstr "قيمة الإقامة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_service_amount
+msgid "Services Amount"
+msgstr "قيمة الخدمات"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_booking__x_amount_total model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_form model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_line_list model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_list model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_insurance_form
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_patient_id
+msgid "Patient (Contact)"
+msgstr "المريض (جهة اتصال)"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_exam_type__x_doctor_ids model:ir.actions.act_window,name:hotel_patient_saas.action_doctor_contacts model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_doctors
+msgid "Doctors"
+msgstr "الأطباء"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_doctor_id
+msgid "Attending Doctor"
+msgstr "الطبيب المعالج"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_available_doctor_ids
+msgid "Available Doctors"
+msgstr "الأطباء المتاحون"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_exam_type__x_fee model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_exam_fee
+msgid "Examination Fee"
+msgstr "رسوم الكشف"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_doctor_schedule__x_doctor_id model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_busy_slot__x_doctor_id model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_doctor_kanban model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_doctor_schedule_search
+msgid "Doctor"
+msgstr "الطبيب"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_doctor_schedule__x_weekday model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_doctor_schedule_search
+msgid "Day"
+msgstr "اليوم"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_doctor_schedule__x_start
+msgid "From"
+msgstr "من"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_doctor_schedule__x_end
+msgid "To"
+msgstr "إلى"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_doctor_schedule__x_slot_minutes
+msgid "Slot (minutes)"
+msgstr "مدة الموعد (دقيقة)"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_busy_slot__x_slot
+msgid "Time"
+msgstr "الوقت"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_cancel_request__x_reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_slot
+msgid "Appointment Time"
+msgstr "وقت الموعد"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_appointment_start
+msgid "Appointment Start"
+msgstr "بداية الموعد"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_appointment_stop
+msgid "Appointment End"
+msgstr "نهاية الموعد"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_payment_method
+msgid "Payment Method"
+msgstr "طريقة الدفع"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_insurance_company model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_insurance__x_insurer_id model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_insurance_search
+msgid "Insurance Company"
+msgstr "شركة التأمين"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_insurance_number
+msgid "Insurance Card No."
+msgstr "رقم كارنيه التأمين"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_document_1
+msgid "Document 1"
+msgstr "المستند 1"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_document_1_name
+msgid "Document 1 Name"
+msgstr "اسم المستند 1"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_document_2
+msgid "Document 2"
+msgstr "المستند 2"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_document_2_name
+msgid "Document 2 Name"
+msgstr "اسم المستند 2"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_diagnosis
+msgid "Diagnosis"
+msgstr "التشخيص"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_treatment
+msgid "Treatment"
+msgstr "العلاج"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_prescription
+msgid "Prescription"
+msgstr "الروشتة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_followup_date
+msgid "Follow-up Date"
+msgstr "تاريخ المتابعة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_priority
+msgid "Priority"
+msgstr "الأولوية"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_queue_number model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Queue No."
+msgstr "رقم الدور"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_invoice_id
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_res_partner__x_hotel_registration_count model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_insurance__x_appointment_ids model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_graph
+msgid "Registrations"
+msgstr "التسجيلات"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_service__x_service_type_meal
+msgid "Meal"
+msgstr "وجبات"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_service__x_service_type_transport
+msgid "Transport"
+msgstr "نقل"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_service__x_service_type_medical
+msgid "Medical"
+msgstr "طبية"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_service__x_service_type_laundry
+msgid "Laundry"
+msgstr "مغسلة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_service__x_service_type_other
+msgid "Other"
+msgstr "أخرى"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_room__x_state_available model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_room_search
+msgid "Available"
+msgstr "متاحة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_room__x_state_occupied model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_room_search
+msgid "Occupied"
+msgstr "مشغولة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_room__x_state_maintenance model:ir.ui.menu,name:hotel_patient_saas.menu_hospital_maintenance model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_room_search
+msgid "Maintenance"
+msgstr "صيانة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_gender_male model:ir.model.fields.selection,name:hotel_patient_saas.field_res_partner__x_gender_male
+msgid "Male"
+msgstr "ذكر"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_gender_female model:ir.model.fields.selection,name:hotel_patient_saas.field_res_partner__x_gender_female
+msgid "Female"
+msgstr "أنثى"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_source_website
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_source_backend
+msgid "Backend"
+msgstr "الاستقبال"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_state_new model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_form
+msgid "New"
+msgstr "جديد"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_state_confirmed model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_state_booked model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search
+msgid "Booked"
+msgstr "تم الحجز الداخلي"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_state_done model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_queue_list
+msgid "Done"
+msgstr "تم"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_state_cancelled model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_booking__x_state_cancelled model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_booking_line__x_state_cancelled model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_insurance__x_state_cancelled
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_booking__x_state_draft model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_booking_line__x_state_draft model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_search
+msgid "Reserved"
+msgstr "محجوز"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_booking__x_state_checked_in model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_booking_line__x_state_checked_in
+msgid "Checked In"
+msgstr "داخل المستشفى"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_booking__x_state_checked_out model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_booking_line__x_state_checked_out model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_search
+msgid "Checked Out"
+msgstr "خرج"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_doctor_schedule__x_weekday_5
+msgid "Saturday"
+msgstr "السبت"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_doctor_schedule__x_weekday_6
+msgid "Sunday"
+msgstr "الأحد"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_doctor_schedule__x_weekday_0
+msgid "Monday"
+msgstr "الاثنين"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_doctor_schedule__x_weekday_1
+msgid "Tuesday"
+msgstr "الثلاثاء"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_doctor_schedule__x_weekday_2
+msgid "Wednesday"
+msgstr "الأربعاء"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_doctor_schedule__x_weekday_3
+msgid "Thursday"
+msgstr "الخميس"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_doctor_schedule__x_weekday_4
+msgid "Friday"
+msgstr "الجمعة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_payment_method_cash model:pos.payment.method,name:hotel_patient_saas.pos_pm_pharmacy_cash
+msgid "Cash"
+msgstr "كاش"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_payment_method_card
+msgid "Card"
+msgstr "بطاقة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_payment_method_insurance model:ir.model.fields,field_description:hotel_patient_saas.field_res_partner__x_insurance_count model:ir.ui.menu,name:hotel_patient_saas.menu_hospital_insurance model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_partner_form_hospital_doctor
+msgid "Insurance"
+msgstr "تأمين"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_priority_0
+msgid "Normal"
+msgstr "عادي"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_priority_1 model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search
+msgid "Urgent"
+msgstr "عاجل"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_priority_2
+msgid "Very Urgent"
+msgstr "عاجل جدًا"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_appointment__x_priority_3
+msgid "Critical"
+msgstr "حرج"
+
+#. module: hotel_patient_saas
+#: model:ir.model,name:hotel_patient_saas.model_x_hotel_specialty
+msgid "Doctor Specialty"
+msgstr "تخصص الطبيب"
+
+#. module: hotel_patient_saas
+#: model:ir.model,name:hotel_patient_saas.model_x_hotel_insurance
+msgid "Medical Insurance Policy"
+msgstr "وثيقة تأمين طبي"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_specialty__x_name model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_exam_type__x_specialty_id model:ir.model.fields,field_description:hotel_patient_saas.field_res_partner__x_specialty_id model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_doctor_search model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_specialty_id model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_doctor_schedule__x_specialty_id model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_doctor_schedule_search
+msgid "Specialty"
+msgstr "التخصص"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_res_partner__x_doctor_extra_fee
+msgid "Specialist Extra Fee"
+msgstr "رسوم إضافية للأخصائي"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,help:hotel_patient_saas.field_res_partner__x_doctor_extra_fee
+msgid "Fixed amount added to the examination fee when this doctor is selected."
+msgstr "مبلغ ثابت يضاف إلى رسوم الكشف عند اختيار هذا الطبيب."
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_res_partner__x_is_doctor
+msgid "Is a Doctor"
+msgstr "طبيب"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_insurance__x_name
+msgid "Card / Policy No."
+msgstr "رقم الكارنيه / الوثيقة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_insurance__x_patient_id
+msgid "Insured Patient"
+msgstr "المريض المؤمَّن عليه"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_insurance__x_coverage
+msgid "Coverage (%)"
+msgstr "نسبة التغطية (%)"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,help:hotel_patient_saas.field_x_hotel_insurance__x_coverage
+msgid "Share of the bill paid by the insurance company. The patient pays the rest."
+msgstr "نسبة الفاتورة التي تتحملها شركة التأمين، ويدفع المريض الباقي."
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_insurance__x_max_amount
+msgid "Coverage Limit"
+msgstr "حد التغطية"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,help:hotel_patient_saas.field_x_hotel_insurance__x_max_amount
+msgid "Maximum total the insurer pays on this policy (0 = no limit)."
+msgstr "أقصى مبلغ تتحمله شركة التأمين على هذه الوثيقة (0 = بلا حد)."
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_insurance__x_start_date
+msgid "Valid From"
+msgstr "سارية من"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_insurance__x_end_date
+msgid "Valid To"
+msgstr "سارية حتى"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_insurance__x_state_draft model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_insurance_search
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields.selection,name:hotel_patient_saas.field_x_hotel_insurance__x_state_active model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_insurance_search
+msgid "Issued"
+msgstr "صادرة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_insurance__x_notes model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_insurance_form
+msgid "Coverage Notes"
+msgstr "ملاحظات التغطية"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_res_partner__x_insurance_ids model:ir.actions.act_window,name:hotel_patient_saas.action_partner_insurance model:ir.actions.act_window,name:hotel_patient_saas.action_insurance model:ir.ui.menu,name:hotel_patient_saas.menu_insurance_policies
+msgid "Insurance Policies"
+msgstr "وثائق التأمين"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_insurance_id model:ir.model.fields,field_description:hotel_patient_saas.field_account_move__x_insurance_id
+msgid "Insurance Policy"
+msgstr "وثيقة التأمين"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_coverage
+msgid "Insurance Coverage (%)"
+msgstr "نسبة تغطية التأمين (%)"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_claim_invoice_id
+msgid "Insurance Claim"
+msgstr "مطالبة التأمين"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_doctor_fee model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_doctor_search
+msgid "Specialist Fee"
+msgstr "رسوم الأخصائي"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_insurance__x_used_amount
+msgid "Claimed So Far"
+msgstr "المُطالَب به حتى الآن"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_doctor_schedule__x_active
+msgid "Active"
+msgstr "نشط"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room_type__x_is_incubator model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room__x_is_incubator
+msgid "Incubator (NICU)"
+msgstr "حضانة أطفال"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room__x_current_booking_ids model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_room_form
+msgid "Current Patients"
+msgstr "المرضى الحاليون"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room__x_current_count model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_room_form model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_room_list
+msgid "Patients In"
+msgstr "المرضى بالغرفة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room__x_current_patients
+msgid "Current Patient(s)"
+msgstr "المرضى الحاليون"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_maintenance_equipment__x_asset_id
+msgid "Accounting Asset"
+msgstr "الأصل المحاسبي"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_maintenance_equipment__x_room_id
+msgid "Hospital Room"
+msgstr "غرفة المستشفى"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_room__x_equipment_ids model:ir.model.fields,field_description:hotel_patient_saas.field_account_asset__x_equipment_count model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_asset_form_hospital model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_room_form
+msgid "Equipment"
+msgstr "الأجهزة"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_account_asset__x_equipment_ids model:ir.actions.act_window,name:hotel_patient_saas.action_asset_equipment
+msgid "Maintenance Equipment"
+msgstr "أجهزة الصيانة"
+
+#. module: hotel_patient_saas
+#: model:res.partner.category,name:hotel_patient_saas.partner_tag_patient
+msgid "Patient (مريض)"
+msgstr "مريض"
+
+#. module: hotel_patient_saas
+#: model:res.partner.category,name:hotel_patient_saas.partner_tag_doctor
+msgid "Doctor (طبيب)"
+msgstr "طبيب"
+
+#. module: hotel_patient_saas
+#: model:res.partner.category,name:hotel_patient_saas.partner_tag_insurer
+msgid "Insurance Company (شركة تأمين)"
+msgstr "شركة تأمين"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_appt_confirm
+msgid "Confirm Registration"
+msgstr "تأكيد التسجيل"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_appt_cancel
+msgid "Cancel Registration"
+msgstr "إلغاء التسجيل"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_appt_reset model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Reset to New"
+msgstr "إعادة إلى جديد"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_appt_done model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Mark as Done"
+msgstr "تم الكشف"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_appt_create_booking model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Create Booking"
+msgstr "إنشاء حجز داخلي"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_appt_view_bookings
+msgid "View Bookings"
+msgstr "عرض الحجوزات الداخلية"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_booking_checkin model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_form
+msgid "Check In"
+msgstr "تسجيل الدخول"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_booking_checkout model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_form
+msgid "Check Out"
+msgstr "تسجيل الخروج"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_booking_cancel
+msgid "Cancel Booking"
+msgstr "إلغاء الحجز الداخلي"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_booking_reset model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_form
+msgid "Reset to Reserved"
+msgstr "إعادة إلى محجوز"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.auto_appointment_create_action
+msgid "Hotel: number and stamp new registrations"
+msgstr "المستشفى: ترقيم التسجيلات الجديدة"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.auto_booking_create_action
+msgid "Hotel: number new bookings"
+msgstr "المستشفى: ترقيم الحجوزات الداخلية الجديدة"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.auto_booking_check_action
+msgid "Hotel: validate booking dates and room availability"
+msgstr "المستشفى: التحقق من تواريخ الحجز الداخلي وتوفر الغرف"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_product_template_print_barcode model:ir.actions.server,name:hotel_patient_saas.sa_product_product_print_barcode model_terms:ir.ui.view,arch_db:hotel_patient_saas.product_product_form_print_barcode model_terms:ir.ui.view,arch_db:hotel_patient_saas.product_template_form_print_barcode
+msgid "Print Barcode"
+msgstr "طباعة الباركود"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_picking_print_product_labels model_terms:ir.ui.view,arch_db:hotel_patient_saas.stock_picking_form_print_barcode
+msgid "Print Product Labels"
+msgstr "طباعة ملصقات المنتجات"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.auto_appointment_patient_onchange_action
+msgid "Hotel: fill patient details from contact"
+msgstr "المستشفى: تعبئة بيانات المريض من جهة الاتصال"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.auto_appointment_exam_onchange_action
+msgid "Hotel: reset doctor when examination type changes"
+msgstr "المستشفى: مسح الطبيب عند تغيير نوع الكشف"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_appt_create_invoice model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Create Invoice"
+msgstr "إنشاء فاتورة"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_appt_open_claim
+msgid "Open Insurance Claim"
+msgstr "فتح مطالبة التأمين"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.auto_appointment_insurance_onchange_action
+msgid "Hotel: fill insurance details from the policy"
+msgstr "المستشفى: تعبئة بيانات التأمين من الوثيقة"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_partner_medical_file model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_partner_form_medical_file
+msgid "Medical File"
+msgstr "الملف الطبي"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.auto_appointment_slot_action
+msgid "Hotel: check doctor availability and plan the appointment time"
+msgstr "المستشفى: التحقق من توفر الطبيب وتحديد وقت الموعد"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.auto_appointment_reminder_action
+msgid "Hotel: appointment reminder email (1 day before)"
+msgstr "المستشفى: رسالة تذكير بالموعد (قبل يوم)"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.auto_cancel_request_action
+msgid "Hotel: process portal cancellation requests"
+msgstr "المستشفى: معالجة طلبات الإلغاء من البوابة"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.report,name:hotel_patient_saas.report_booking_summary
+msgid "Booking Summary"
+msgstr "ملخص الحجز الداخلي"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.report,name:hotel_patient_saas.report_delivery_barcodes
+msgid "Delivery Barcodes"
+msgstr "باركود التسليم"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.report,name:hotel_patient_saas.report_medical model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Medical Report"
+msgstr "التقرير الطبي"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.report,name:hotel_patient_saas.report_patient_card
+msgid "Patient Card (Barcode)"
+msgstr "كارت المريض (باركود)"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_room_booking_history model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_room_form
+msgid "Admission History"
+msgstr "سجل الحجز الداخلي"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_room_type model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_room_types
+msgid "Room Types"
+msgstr "أنواع الغرف"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_room model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_rooms model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_rooms_cfg
+msgid "Rooms"
+msgstr "الغرف"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_appointment model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_appointments
+msgid "Patient Registrations"
+msgstr "تسجيلات المرضى"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_appointment_report model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_report_appt model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_pivot
+msgid "Registrations Analysis"
+msgstr "تحليل التسجيلات"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_booking model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_bookings
+msgid "Admissions"
+msgstr "الحجز الداخلي"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_booking_report model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_report_booking
+msgid "Admissions Analysis"
+msgstr "تحليل الحجز الداخلي"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_booking_line_report model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_report_service model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_line_pivot
+msgid "Services Analysis"
+msgstr "تحليل الخدمات"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_patient_contacts model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_patients
+msgid "Patients"
+msgstr "المرضى"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_exam_type model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_exam_types
+msgid "Examination Types"
+msgstr "أنواع الكشف"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_appointment_queue model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_queue
+msgid "Today's Queue"
+msgstr "دور اليوم"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_doctor_calendar model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_doctor_calendar
+msgid "Doctors Calendar"
+msgstr "تقويم الأطباء"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_cancel_request model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_cancel_requests
+msgid "Website Cancellations"
+msgstr "الإلغاءات من الموقع"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_url,name:hotel_patient_saas.action_hotel_dashboard
+msgid "Hospital KPI Dashboard"
+msgstr "لوحة مؤشرات المستشفى"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_root
+msgid "Hospital"
+msgstr "المستشفى"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_front
+msgid "Front Desk"
+msgstr "الاستقبال"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_reporting
+msgid "Reporting"
+msgstr "التقارير"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_config
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_dashboard
+msgid "KPI Dashboard (Web)"
+msgstr "لوحة المؤشرات (الموقع)"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_specialty model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_specialties
+msgid "Doctor Specialties"
+msgstr "تخصصات الأطباء"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_insurance_companies model:ir.ui.menu,name:hotel_patient_saas.menu_insurance_companies
+msgid "Insurance Companies"
+msgstr "شركات التأمين"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_insurance_claims model:ir.ui.menu,name:hotel_patient_saas.menu_insurance_claims model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_insurance__x_claim_ids model:ir.actions.server,name:hotel_patient_saas.sa_insurance_open_claims model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_insurance_form
+msgid "Insurance Claims"
+msgstr "مطالبات التأمين"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_hospital_equipment
+msgid "Medical Equipment"
+msgstr "الأجهزة الطبية"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_hospital_maintenance_requests
+msgid "Maintenance Requests"
+msgstr "طلبات الصيانة"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_hospital_assets
+msgid "Fixed Assets"
+msgstr "الأصول الثابتة"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_hospital_equipment_categories
+msgid "Equipment Categories"
+msgstr "فئات الأجهزة"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_replenishment
+msgid "Replenishment"
+msgstr "إعادة التزويد"
+
+#. module: hotel_patient_saas
+#: model:res.partner.category,name:hotel_patient_saas.partner_tag_department
+msgid "Hospital Department (قسم)"
+msgstr "قسم بالمستشفى"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_incubators model:ir.ui.menu,name:hotel_patient_saas.menu_hotel_incubators model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_room_search
+msgid "Incubators (NICU)"
+msgstr "الحضانات"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_fill_specialties
+msgid "Hospital: fill missing doctor specialties"
+msgstr "المستشفى: استكمال تخصصات الأطباء"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document
+msgid "<strong>Guest / Patient:</strong>"
+msgstr "<strong>المريض / المرافق:</strong>"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document
+msgid ""
+"<br/>\n"
+"                                <strong>Registration:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>التسجيل:</strong>"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document
+msgid ""
+"<br/>\n"
+"                                <strong>Customer:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>العميل:</strong>"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document
+msgid "<strong>Room:</strong>"
+msgstr "<strong>الغرفة:</strong>"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document
+msgid ""
+")<br/>\n"
+"                                <strong>Check-in:</strong>"
+msgstr ""
+")<br/>\n"
+"                                <strong>الدخول:</strong>"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document
+msgid ""
+"<br/>\n"
+"                                <strong>Check-out:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>الخروج:</strong>"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document
+msgid ""
+"<br/>\n"
+"                                <strong>Status:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>الحالة:</strong>"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_line_list
+msgid "Qty"
+msgstr "الكمية"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document
+msgid "Accommodation -"
+msgstr "الإقامة -"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document
+msgid "night(s)"
+msgstr "ليلة"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_booking_summary_document model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_list
+msgid "Accommodation"
+msgstr "الإقامة"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_delivery_barcodes_document
+msgid "<strong>Customer:</strong>"
+msgstr "<strong>العميل:</strong>"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_delivery_barcodes_document
+msgid "<strong>Scheduled:</strong>"
+msgstr "<strong>الموعد المحدد:</strong>"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_delivery_barcodes_document
+msgid "<strong>Source:</strong>"
+msgstr "<strong>المصدر:</strong>"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_delivery_barcodes_document
+msgid "Product"
+msgstr "المنتج"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_delivery_barcodes_document
+msgid "Barcode"
+msgstr "الباركود"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.report_delivery_barcodes_document
+msgid "No barcode set"
+msgstr "لا يوجد باركود"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.stock_picking_form_print_barcode
+msgid "Print Delivery Barcodes"
+msgstr "طباعة باركود التسليم"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_queue_list
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Print Medical Report"
+msgstr "طباعة التقرير الطبي"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Print Patient Card"
+msgstr "طباعة كارت المريض"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "<span class=\"o_stat_text\">Invoice</span>"
+msgstr "<span class=\"o_stat_text\">الفاتورة</span>"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "<span class=\"o_stat_text\">Insurance Claim</span>"
+msgstr "<span class=\"o_stat_text\">مطالبة التأمين</span>"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Select an existing patient, or leave empty to create one"
+msgstr "اختر مريضًا مسجلًا، أو اتركه فارغًا لإنشاء مريض جديد"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search
+msgid "Patient"
+msgstr "المريض"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Contact"
+msgstr "بيانات الاتصال"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Select the examination type first"
+msgstr "اختر نوع الكشف أولًا"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Patient's issued insurance policy"
+msgstr "وثيقة التأمين الصادرة للمريض"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Payment"
+msgstr "الدفع"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Medical Notes"
+msgstr "ملاحظات طبية"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Documents"
+msgstr "المستندات"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_kanban
+msgid "Appointment:"
+msgstr "الموعد:"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_list model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search
+msgid "Submitted On"
+msgstr "تاريخ الإرسال"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_list
+msgid "Fees"
+msgstr "الرسوم"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search
+msgid "Open"
+msgstr "مفتوح"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search
+msgid "Today"
+msgstr "اليوم"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search
+msgid "Not Invoiced"
+msgstr "لم تتم الفوترة"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search
+msgid "From Website"
+msgstr "من الموقع"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_search
+msgid "Submitted (Month)"
+msgstr "تاريخ الإرسال (شهر)"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_form
+msgid "Print Summary"
+msgstr "طباعة الملخص"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_form
+msgid "Guest"
+msgstr "المرافق"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_form
+msgid "Stay"
+msgstr "الإقامة"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_pivot
+msgid "Bookings Analysis"
+msgstr "تحليل الحجوزات الداخلية"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_search
+msgid "In House"
+msgstr "داخل المستشفى"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_search
+msgid "Current Patients (not discharged)"
+msgstr "المرضى الحاليون (لم يخرجوا)"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_booking_search
+msgid "Check-in (Month)"
+msgstr "الدخول (شهر)"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_cancel_request_list
+msgid "By"
+msgstr "بواسطة"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_doctor_kanban
+msgid "Specialist fee: +"
+msgstr "رسوم الأخصائي: +"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_doctor_schedule_search
+msgid "Archived Doctors"
+msgstr "أطباء مؤرشفون"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_doctor_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_exam_type_form
+msgid "e.g. ولادة"
+msgstr "مثال: ولادة"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_exam_type_form
+msgid "Only contacts tagged <b>طبيب</b> (Doctor) can be selected here. These are the doctors offered for this examination type."
+msgstr "لا يمكن اختيار إلا جهات الاتصال الموسومة <b>طبيب</b>. هؤلاء هم الأطباء المتاحون لنوع الكشف هذا."
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_insurance_form
+msgid "Insurance card number"
+msgstr "رقم كارنيه التأمين"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_insurance_form
+msgid "Insured"
+msgstr "المؤمَّن عليه"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_insurance_form
+msgid "Coverage"
+msgstr "التغطية"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_insurance_form
+msgid "Registrations & Claims"
+msgstr "التسجيلات والمطالبات"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_insurance_form
+msgid "Excluded services, approvals needed, co-payment rules..."
+msgstr "الخدمات المستثناة، الموافقات المطلوبة، قواعد المشاركة في الدفع..."
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_insurance_search model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_medicine_lot_search
+msgid "Expired"
+msgstr "منتهية"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_room_form
+msgid "e.g. 101"
+msgstr "مثال: 101"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_room_kanban
+msgid "Patients in:"
+msgstr "المرضى بالغرفة:"
+
+#. module: hotel_patient_saas
+#: model:pos.category,name:hotel_patient_saas.pos_categ_pain
+msgid "Pain & Fever"
+msgstr "مسكنات وخافض حرارة"
+
+#. module: hotel_patient_saas
+#: model:pos.category,name:hotel_patient_saas.pos_categ_antibiotics
+msgid "Antibiotics"
+msgstr "مضادات حيوية"
+
+#. module: hotel_patient_saas
+#: model:pos.category,name:hotel_patient_saas.pos_categ_cold
+msgid "Cold & Allergy"
+msgstr "برد وحساسية"
+
+#. module: hotel_patient_saas
+#: model:pos.category,name:hotel_patient_saas.pos_categ_digestive
+msgid "Digestive System"
+msgstr "جهاز هضمي"
+
+#. module: hotel_patient_saas
+#: model:pos.category,name:hotel_patient_saas.pos_categ_chronic
+msgid "Chronic Diseases"
+msgstr "أمراض مزمنة"
+
+#. module: hotel_patient_saas
+#: model:pos.category,name:hotel_patient_saas.pos_categ_vitamins
+msgid "Vitamins & Supplements"
+msgstr "فيتامينات ومكملات"
+
+#. module: hotel_patient_saas
+#: model:pos.category,name:hotel_patient_saas.pos_categ_kids
+msgid "Kids Medicines"
+msgstr "أدوية أطفال"
+
+#. module: hotel_patient_saas
+#: model:account.journal,name:hotel_patient_saas.journal_pharmacy_cash
+msgid "Pharmacy Cash"
+msgstr "خزينة الصيدلية"
+
+#. module: hotel_patient_saas
+#: model:account.journal,name:hotel_patient_saas.journal_instapay model:pos.payment.method,name:hotel_patient_saas.pos_pm_instapay
+msgid "InstaPay"
+msgstr "إنستا باي"
+
+#. module: hotel_patient_saas
+#: model:account.journal,name:hotel_patient_saas.journal_visa
+msgid "Visa / Bank Cards"
+msgstr "فيزا / بطاقات بنكية"
+
+#. module: hotel_patient_saas
+#: model:pos.payment.method,name:hotel_patient_saas.pos_pm_visa
+msgid "Visa"
+msgstr "فيزا"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_pharmacy_medicines model:ir.ui.menu,name:hotel_patient_saas.menu_pharmacy_medicines
+msgid "Medicines"
+msgstr "الأدوية"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_hospital_pharmacy
+msgid "Pharmacy"
+msgstr "الصيدلية"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_pharmacy_pos
+msgid "Point of Sale"
+msgstr "نقاط البيع"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_pharmacy_categories
+msgid "Medicine Categories"
+msgstr "تصنيفات الأدوية"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_pharmacy_payment_methods
+msgid "Payment Methods"
+msgstr "طرق الدفع"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_room model_terms:ir.actions.act_window,help:hotel_patient_saas.action_appointment_report model_terms:ir.actions.act_window,help:hotel_patient_saas.action_booking model_terms:ir.actions.act_window,help:hotel_patient_saas.action_booking_report model_terms:ir.actions.act_window,help:hotel_patient_saas.action_appointment_queue model_terms:ir.actions.act_window,help:hotel_patient_saas.action_doctor_calendar
+msgid "Create new document"
+msgstr "أنشئ سجلًا جديدًا"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_appointment
+msgid "No patient registrations yet"
+msgstr "لا توجد تسجيلات مرضى بعد"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_appointment
+msgid "Portal users submit registrations from the website page <b>/patient-registration</b>."
+msgstr "يسجّل مستخدمو البوابة المرضى من صفحة الموقع <b>/patient-registration</b>."
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_patient_contacts
+msgid "No patients yet"
+msgstr "لا يوجد مرضى بعد"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_patient_contacts
+msgid "Patient contacts (tagged <b>Patient</b>) are created automatically from registrations."
+msgstr "تُنشأ جهات اتصال المرضى (بوسم <b>مريض</b>) تلقائيًا من التسجيلات."
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_doctor_contacts
+msgid "No doctors yet"
+msgstr "لا يوجد أطباء بعد"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_doctor_contacts
+msgid "Create a contact and give it the tag <b>طبيب</b> (Doctor), then assign it to examination types."
+msgstr "أنشئ جهة اتصال وأعطها الوسم <b>طبيب</b>، ثم أضفها إلى أنواع الكشف."
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_doctor_schedule
+msgid "No working hours yet"
+msgstr "لا توجد مواعيد عمل بعد"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_doctor_schedule
+msgid ""
+"Add one line per doctor and day (e.g. Sunday 10:00 - 14:00, 30-minute slots). The website only offers free slots inside these hours.\n"
+"            Doctors without working hours accept any time."
+msgstr "أضف سطرًا لكل طبيب ويوم (مثال: الأحد 10:00 - 14:00، موعد كل 30 دقيقة). لا يعرض الموقع إلا المواعيد المتاحة داخل هذه الساعات، والأطباء بدون مواعيد عمل يقبلون أي وقت."
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_insurance
+msgid "Issue the first insurance policy"
+msgstr "أصدر أول وثيقة تأمين"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_insurance
+msgid "Record the patient's insurance card, the insurance company and the coverage %. When a registration paid by insurance is invoiced, the patient is billed for their share and a claim invoice is issued to the insurance company."
+msgstr "سجّل كارنيه تأمين المريض وشركة التأمين ونسبة التغطية. عند فوترة تسجيل مدفوع بالتأمين، يُحاسَب المريض على نصيبه وتصدر فاتورة مطالبة لشركة التأمين بالباقي."
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_incubators
+msgid "No incubators yet"
+msgstr "لا توجد حضانات بعد"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_incubators
+msgid "Create rooms of a room type marked <b>Incubator (NICU)</b>. Each incubator shows the baby currently in it."
+msgstr "أنشئ غرفًا من نوع غرفة محدد عليه <b>حضانة أطفال</b>. تعرض كل حضانة الطفل الموجود بها حاليًا."
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_pharmacy_medicines
+msgid "Add your first medicine"
+msgstr "أضف أول دواء"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_pharmacy_medicines
+msgid "Medicines listed here are sold from the Hospital Pharmacy point of sale (cash, InstaPay or Visa)."
+msgstr "الأدوية المسجلة هنا تُباع من نقطة بيع صيدلية المستشفى (كاش أو إنستا باي أو فيزا)."
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_exam_type__x_is_emergency model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_is_emergency
+msgid "Emergency Examination"
+msgstr "كشف طوارئ"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_exam_type__x_needs_admission model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_appointment__x_needs_admission
+msgid "Needs Inpatient Booking"
+msgstr "يحتاج حجز داخلي"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,help:hotel_patient_saas.field_x_hotel_exam_type__x_is_emergency
+msgid "Registrations of this type show the Emergency section (emergency contact and phone)."
+msgstr "تسجيلات هذا النوع تُظهر قسم الطوارئ (شخص التواصل وهاتف الطوارئ)."
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,help:hotel_patient_saas.field_x_hotel_exam_type__x_needs_admission
+msgid "Registrations of this type show the inpatient booking fields (check-in / check-out, room type), the bookings and the Create Booking button."
+msgstr "تسجيلات هذا النوع تُظهر بيانات الحجز الداخلي (الدخول / الخروج ونوع الغرفة) والحجوزات الداخلية وزر إنشاء حجز داخلي."
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.auto_appointment_specialty_onchange_action
+msgid "Hotel: filter examination type and doctor by specialty"
+msgstr "المستشفى: تصفية نوع الكشف والطبيب حسب التخصص"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.auto_appointment_sync_patient_action
+msgid "Hotel: keep the patient data linked to the contact"
+msgstr "المستشفى: ربط بيانات المريض بجهة الاتصال"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.auto_partner_sync_registrations_action
+msgid "Hotel: update registrations when the patient contact changes"
+msgstr "المستشفى: تحديث التسجيلات عند تعديل جهة اتصال المريض"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_link_patient_contacts
+msgid "Hospital: link patient data to contacts"
+msgstr "المستشفى: ربط بيانات المرضى بجهات الاتصال"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Appointment"
+msgstr "الموعد"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Inpatient Booking"
+msgstr "الحجز الداخلي"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Emergency"
+msgstr "الطوارئ"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_appointment_form
+msgid "Select the patient contact, or type a name to create one"
+msgstr "اختر جهة اتصال المريض، أو اكتب الاسم لإنشائها"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_exam_type_form
+msgid "Registration Sections"
+msgstr "أقسام التسجيل"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_partner_form_patient_data
+msgid "Patient Data"
+msgstr "بيانات المريض"
+
+#. module: hotel_patient_saas
+#: model:ir.model.fields,field_description:hotel_patient_saas.field_x_hotel_insurance__x_claim_count model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_insurance_form
+msgid "Claims"
+msgstr "المطالبات"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.server,name:hotel_patient_saas.sa_link_insurance_claims
+msgid "Hospital: file insurance claims on their policies"
+msgstr "المستشفى: تسجيل مطالبات التأمين على وثائقها"
+
+#. module: hotel_patient_saas
+#: model:stock.picking.type,name:hotel_patient_saas.picking_type_pharmacy_request model:ir.actions.act_window,name:hotel_patient_saas.action_pharmacy_requests model:ir.ui.menu,name:hotel_patient_saas.menu_pharmacy_orders model:ir.ui.menu,name:hotel_patient_saas.menu_store_pharmacy_requests
+msgid "Pharmacy Requests"
+msgstr "طلبات الصيدلية"
+
+#. module: hotel_patient_saas
+#: model:stock.picking.type,name:hotel_patient_saas.picking_type_department_issue model:ir.actions.act_window,name:hotel_patient_saas.action_department_issues
+msgid "Department Issues"
+msgstr "صرف للأقسام والعمليات"
+
+#. module: hotel_patient_saas
+#: model:stock.picking.type,name:hotel_patient_saas.picking_type_pharmacy_pos
+msgid "Pharmacy POS Orders"
+msgstr "مبيعات نقطة بيع الصيدلية"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_pharmacy_sales model:ir.ui.menu,name:hotel_patient_saas.menu_pharmacy_sales
+msgid "Pharmacy Sales"
+msgstr "مبيعات الصيدلية"
+
+#. module: hotel_patient_saas
+#: model:ir.actions.act_window,name:hotel_patient_saas.action_medicine_lots model:ir.ui.menu,name:hotel_patient_saas.menu_pharmacy_lots model:ir.ui.menu,name:hotel_patient_saas.menu_store_lots
+msgid "Medicine Lots & Expiry"
+msgstr "تشغيلات الأدوية والصلاحية"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_hospital_store
+msgid "Store"
+msgstr "المخزن"
+
+#. module: hotel_patient_saas
+#: model:ir.ui.menu,name:hotel_patient_saas.menu_store_department_issues
+msgid "Department & OR Issues"
+msgstr "صرف للأقسام والعمليات"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_pharmacy_requests
+msgid "No pharmacy requests yet"
+msgstr "لا توجد طلبات صيدلية بعد"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_pharmacy_requests
+msgid "The pharmacy requests medicines from the main store; validating the transfer moves the stock (with its lots and expiry dates) to the pharmacy."
+msgstr "تطلب الصيدلية الأدوية من المخزن الرئيسي، وعند تأكيد التحويل تنتقل الكميات (بتشغيلاتها وتواريخ صلاحيتها) إلى الصيدلية."
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_department_issues
+msgid "No department issues yet"
+msgstr "لا توجد طلبات صرف بعد"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_department_issues
+msgid "Issue medicines and supplies from the main store to a department or the operating rooms: choose the department as destination location."
+msgstr "اصرف الأدوية والمستلزمات من المخزن الرئيسي لقسم أو لغرف العمليات: اختر القسم كموقع الوجهة."
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_medicine_lots
+msgid "No medicine lots yet"
+msgstr "لا توجد تشغيلات أدوية بعد"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.actions.act_window,help:hotel_patient_saas.action_medicine_lots
+msgid "Lots and expiry dates are recorded when medicines are received in the store."
+msgstr "تُسجل التشغيلات وتواريخ الصلاحية عند استلام الأدوية في المخزن."
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_medicine_lot_list
+msgid "On Hand"
+msgstr "الكمية المتاحة"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_medicine_lot_search
+msgid "Expiring within 90 days"
+msgstr "تنتهي خلال 90 يومًا"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_medicine_lot_search
+msgid "Expiry Alert Reached"
+msgstr "وصلت لتاريخ التنبيه"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_medicine_lot_search
+msgid "Medicine"
+msgstr "الدواء"
+
+#. module: hotel_patient_saas
+#: model_terms:ir.ui.view,arch_db:hotel_patient_saas.view_medicine_lot_search
+msgid "Expiry Month"
+msgstr "شهر الانتهاء"

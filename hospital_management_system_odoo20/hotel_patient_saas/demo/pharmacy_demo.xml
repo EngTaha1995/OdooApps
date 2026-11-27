@@ -1,0 +1,1072 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Real medicines sold in Egypt (approximate retail prices in EGP, VAT exempt), tracked by lot with expiry dates -->
+    <data noupdate="1">
+        <record id="demo_pharm_panadol_advance" model="product.product">
+            <field name="name">بانادول أدفانس 500 مجم - 24 قرص</field>
+            <field name="default_code">PH-001</field>
+            <field name="barcode">2900200000016</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_pain')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="48.0"/>
+            <field name="list_price" eval="60"/>
+        </record>
+        <record id="demo_pharm_panadol_extra" model="product.product">
+            <field name="name">بانادول إكسترا - 24 قرص</field>
+            <field name="default_code">PH-002</field>
+            <field name="barcode">2900200000023</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_pain')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="52.8"/>
+            <field name="list_price" eval="66"/>
+        </record>
+        <record id="demo_pharm_brufen_400" model="product.product">
+            <field name="name">بروفين 400 مجم - 30 قرص</field>
+            <field name="default_code">PH-003</field>
+            <field name="barcode">2900200000030</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_pain')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="50.4"/>
+            <field name="list_price" eval="63"/>
+        </record>
+        <record id="demo_pharm_cataflam_50" model="product.product">
+            <field name="name">كتافلام 50 مجم - 20 قرص</field>
+            <field name="default_code">PH-004</field>
+            <field name="barcode">2900200000047</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_pain')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="52.8"/>
+            <field name="list_price" eval="66"/>
+        </record>
+        <record id="demo_pharm_voltaren_emulgel" model="product.product">
+            <field name="name">فولتارين إيمولجيل 1% - 50 جم</field>
+            <field name="default_code">PH-005</field>
+            <field name="barcode">2900200000054</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_pain')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="76.0"/>
+            <field name="list_price" eval="95"/>
+        </record>
+        <record id="demo_pharm_augmentin_1g" model="product.product">
+            <field name="name">أوجمنتين 1 جم - 14 قرص</field>
+            <field name="default_code">PH-006</field>
+            <field name="barcode">2900200000061</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_antibiotics')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="152.0"/>
+            <field name="list_price" eval="190"/>
+        </record>
+        <record id="demo_pharm_xithrone_500" model="product.product">
+            <field name="name">زيثرون 500 مجم - 3 أقراص</field>
+            <field name="default_code">PH-007</field>
+            <field name="barcode">2900200000078</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_antibiotics')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="56.0"/>
+            <field name="list_price" eval="70"/>
+        </record>
+        <record id="demo_pharm_ciprofar_500" model="product.product">
+            <field name="name">سيبروفار 500 مجم - 10 أقراص</field>
+            <field name="default_code">PH-008</field>
+            <field name="barcode">2900200000085</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_antibiotics')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="44.0"/>
+            <field name="list_price" eval="55"/>
+        </record>
+        <record id="demo_pharm_flagyl_500" model="product.product">
+            <field name="name">فلاجيل 500 مجم - 20 قرص</field>
+            <field name="default_code">PH-009</field>
+            <field name="barcode">2900200000092</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_antibiotics')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="28.0"/>
+            <field name="list_price" eval="35"/>
+        </record>
+        <record id="demo_pharm_congestal" model="product.product">
+            <field name="name">كونجستال - 20 قرص</field>
+            <field name="default_code">PH-010</field>
+            <field name="barcode">2900200000108</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_cold')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="38.4"/>
+            <field name="list_price" eval="48"/>
+        </record>
+        <record id="demo_pharm_telfast_120" model="product.product">
+            <field name="name">تلفاست 120 مجم - 20 قرص</field>
+            <field name="default_code">PH-011</field>
+            <field name="barcode">2900200000115</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_cold')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="78.4"/>
+            <field name="list_price" eval="98"/>
+        </record>
+        <record id="demo_pharm_zyrtec_10" model="product.product">
+            <field name="name">زيرتك 10 مجم - 20 قرص</field>
+            <field name="default_code">PH-012</field>
+            <field name="barcode">2900200000122</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_cold')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="56.0"/>
+            <field name="list_price" eval="70"/>
+        </record>
+        <record id="demo_pharm_otrivin_adult" model="product.product">
+            <field name="name">أوتريفين بخاخ أنف للكبار 0.1% - 10 مل</field>
+            <field name="default_code">PH-013</field>
+            <field name="barcode">2900200000139</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_cold')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="36.0"/>
+            <field name="list_price" eval="45"/>
+        </record>
+        <record id="demo_pharm_prospan_syrup" model="product.product">
+            <field name="name">بروسبان شراب - 100 مل</field>
+            <field name="default_code">PH-014</field>
+            <field name="barcode">2900200000146</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_cold')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="88.0"/>
+            <field name="list_price" eval="110"/>
+        </record>
+        <record id="demo_pharm_antinal_200" model="product.product">
+            <field name="name">أنتينال 200 مجم - 24 كبسولة</field>
+            <field name="default_code">PH-015</field>
+            <field name="barcode">2900200000153</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_digestive')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="38.4"/>
+            <field name="list_price" eval="48"/>
+        </record>
+        <record id="demo_pharm_nexium_40" model="product.product">
+            <field name="name">نيكسيوم 40 مجم - 14 قرص</field>
+            <field name="default_code">PH-016</field>
+            <field name="barcode">2900200000160</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_digestive')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="160.0"/>
+            <field name="list_price" eval="200"/>
+        </record>
+        <record id="demo_pharm_motilium_10" model="product.product">
+            <field name="name">موتيليوم 10 مجم - 40 قرص</field>
+            <field name="default_code">PH-017</field>
+            <field name="barcode">2900200000177</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_digestive')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="56.0"/>
+            <field name="list_price" eval="70"/>
+        </record>
+        <record id="demo_pharm_gaviscon_chew" model="product.product">
+            <field name="name">جافيسكون أقراص مضغ - 24 قرص</field>
+            <field name="default_code">PH-018</field>
+            <field name="barcode">2900200000184</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_digestive')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="68.0"/>
+            <field name="list_price" eval="85"/>
+        </record>
+        <record id="demo_pharm_glucophage_500" model="product.product">
+            <field name="name">جلوكوفاج 500 مجم - 50 قرص</field>
+            <field name="default_code">PH-019</field>
+            <field name="barcode">2900200000191</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_chronic')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="36.0"/>
+            <field name="list_price" eval="45"/>
+        </record>
+        <record id="demo_pharm_amaryl_2" model="product.product">
+            <field name="name">أماريل 2 مجم - 30 قرص</field>
+            <field name="default_code">PH-020</field>
+            <field name="barcode">2900200000207</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_chronic')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="72.0"/>
+            <field name="list_price" eval="90"/>
+        </record>
+        <record id="demo_pharm_concor_5" model="product.product">
+            <field name="name">كونكور 5 مجم - 30 قرص</field>
+            <field name="default_code">PH-021</field>
+            <field name="barcode">2900200000214</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_chronic')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="84.0"/>
+            <field name="list_price" eval="105"/>
+        </record>
+        <record id="demo_pharm_ator_20" model="product.product">
+            <field name="name">أتور 20 مجم - 30 قرص</field>
+            <field name="default_code">PH-022</field>
+            <field name="barcode">2900200000221</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_chronic')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="96.0"/>
+            <field name="list_price" eval="120"/>
+        </record>
+        <record id="demo_pharm_osteocare" model="product.product">
+            <field name="name">أوستيوكير - 30 قرص</field>
+            <field name="default_code">PH-023</field>
+            <field name="barcode">2900200000238</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_vitamins')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="120.0"/>
+            <field name="list_price" eval="150"/>
+        </record>
+        <record id="demo_pharm_vidrop" model="product.product">
+            <field name="name">فيدروب نقط فيتامين د 2800 وحدة - 15 مل</field>
+            <field name="default_code">PH-024</field>
+            <field name="barcode">2900200000245</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_vitamins')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="44.0"/>
+            <field name="list_price" eval="55"/>
+        </record>
+        <record id="demo_pharm_cetal_syrup" model="product.product">
+            <field name="name">سيتال شراب 120 مجم/5 مل - 100 مل</field>
+            <field name="default_code">PH-025</field>
+            <field name="barcode">2900200000252</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_kids')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="20.0"/>
+            <field name="list_price" eval="25"/>
+        </record>
+        <record id="demo_pharm_brufen_syrup" model="product.product">
+            <field name="name">بروفين شراب أطفال 100 مجم/5 مل - 100 مل</field>
+            <field name="default_code">PH-026</field>
+            <field name="barcode">2900200000269</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="tracking">lot</field>
+            <field name="use_expiration_date" eval="True"/>
+            <field name="expiration_time" eval="730"/>
+            <field name="use_time" eval="60"/>
+            <field name="removal_time" eval="30"/>
+            <field name="alert_time" eval="90"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_kids')])]"/>
+            <field name="taxes_id" eval="[(6, 0, [])]"/>
+            <field name="standard_price" eval="32.0"/>
+            <field name="list_price" eval="40"/>
+        </record>
+        <record id="demo_lot_panadol_advance_a" model="stock.lot">
+            <field name="name">PH001-A</field>
+            <field name="product_id" ref="demo_pharm_panadol_advance"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=510)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_panadol_advance_b" model="stock.lot">
+            <field name="name">PH001-B</field>
+            <field name="product_id" ref="demo_pharm_panadol_advance"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=330)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_panadol_extra_a" model="stock.lot">
+            <field name="name">PH002-A</field>
+            <field name="product_id" ref="demo_pharm_panadol_extra"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=660)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_panadol_extra_b" model="stock.lot">
+            <field name="name">PH002-B</field>
+            <field name="product_id" ref="demo_pharm_panadol_extra"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=180)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_brufen_400_a" model="stock.lot">
+            <field name="name">PH003-A</field>
+            <field name="product_id" ref="demo_pharm_brufen_400"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=810)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_brufen_400_b" model="stock.lot">
+            <field name="name">PH003-B</field>
+            <field name="product_id" ref="demo_pharm_brufen_400"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=40)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_cataflam_50_a" model="stock.lot">
+            <field name="name">PH004-A</field>
+            <field name="product_id" ref="demo_pharm_cataflam_50"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=420)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_cataflam_50_b" model="stock.lot">
+            <field name="name">PH004-B</field>
+            <field name="product_id" ref="demo_pharm_cataflam_50"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=240)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_voltaren_emulgel_a" model="stock.lot">
+            <field name="name">PH005-A</field>
+            <field name="product_id" ref="demo_pharm_voltaren_emulgel"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=570)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_voltaren_emulgel_b" model="stock.lot">
+            <field name="name">PH005-B</field>
+            <field name="product_id" ref="demo_pharm_voltaren_emulgel"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=450)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_augmentin_1g_a" model="stock.lot">
+            <field name="name">PH006-A</field>
+            <field name="product_id" ref="demo_pharm_augmentin_1g"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=720)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_augmentin_1g_b" model="stock.lot">
+            <field name="name">PH006-B</field>
+            <field name="product_id" ref="demo_pharm_augmentin_1g"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=300)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_xithrone_500_a" model="stock.lot">
+            <field name="name">PH007-A</field>
+            <field name="product_id" ref="demo_pharm_xithrone_500"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=870)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_xithrone_500_b" model="stock.lot">
+            <field name="name">PH007-B</field>
+            <field name="product_id" ref="demo_pharm_xithrone_500"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=150)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_ciprofar_500_a" model="stock.lot">
+            <field name="name">PH008-A</field>
+            <field name="product_id" ref="demo_pharm_ciprofar_500"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=480)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_ciprofar_500_b" model="stock.lot">
+            <field name="name">PH008-B</field>
+            <field name="product_id" ref="demo_pharm_ciprofar_500"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=360)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_flagyl_500_a" model="stock.lot">
+            <field name="name">PH009-A</field>
+            <field name="product_id" ref="demo_pharm_flagyl_500"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=630)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_flagyl_500_b" model="stock.lot">
+            <field name="name">PH009-B</field>
+            <field name="product_id" ref="demo_pharm_flagyl_500"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=210)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_congestal_a" model="stock.lot">
+            <field name="name">PH010-A</field>
+            <field name="product_id" ref="demo_pharm_congestal"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=780)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_congestal_b" model="stock.lot">
+            <field name="name">PH010-B</field>
+            <field name="product_id" ref="demo_pharm_congestal"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=40)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_telfast_120_a" model="stock.lot">
+            <field name="name">PH011-A</field>
+            <field name="product_id" ref="demo_pharm_telfast_120"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=390)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_telfast_120_b" model="stock.lot">
+            <field name="name">PH011-B</field>
+            <field name="product_id" ref="demo_pharm_telfast_120"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=270)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_zyrtec_10_a" model="stock.lot">
+            <field name="name">PH012-A</field>
+            <field name="product_id" ref="demo_pharm_zyrtec_10"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=540)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_zyrtec_10_b" model="stock.lot">
+            <field name="name">PH012-B</field>
+            <field name="product_id" ref="demo_pharm_zyrtec_10"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=120)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_otrivin_adult_a" model="stock.lot">
+            <field name="name">PH013-A</field>
+            <field name="product_id" ref="demo_pharm_otrivin_adult"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=690)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_otrivin_adult_b" model="stock.lot">
+            <field name="name">PH013-B</field>
+            <field name="product_id" ref="demo_pharm_otrivin_adult"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=330)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_prospan_syrup_a" model="stock.lot">
+            <field name="name">PH014-A</field>
+            <field name="product_id" ref="demo_pharm_prospan_syrup"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=840)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_prospan_syrup_b" model="stock.lot">
+            <field name="name">PH014-B</field>
+            <field name="product_id" ref="demo_pharm_prospan_syrup"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=180)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_antinal_200_a" model="stock.lot">
+            <field name="name">PH015-A</field>
+            <field name="product_id" ref="demo_pharm_antinal_200"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=450)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_antinal_200_b" model="stock.lot">
+            <field name="name">PH015-B</field>
+            <field name="product_id" ref="demo_pharm_antinal_200"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=390)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_nexium_40_a" model="stock.lot">
+            <field name="name">PH016-A</field>
+            <field name="product_id" ref="demo_pharm_nexium_40"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=600)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_nexium_40_b" model="stock.lot">
+            <field name="name">PH016-B</field>
+            <field name="product_id" ref="demo_pharm_nexium_40"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=240)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_motilium_10_a" model="stock.lot">
+            <field name="name">PH017-A</field>
+            <field name="product_id" ref="demo_pharm_motilium_10"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=750)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_motilium_10_b" model="stock.lot">
+            <field name="name">PH017-B</field>
+            <field name="product_id" ref="demo_pharm_motilium_10"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=40)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_gaviscon_chew_a" model="stock.lot">
+            <field name="name">PH018-A</field>
+            <field name="product_id" ref="demo_pharm_gaviscon_chew"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=360)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_gaviscon_chew_b" model="stock.lot">
+            <field name="name">PH018-B</field>
+            <field name="product_id" ref="demo_pharm_gaviscon_chew"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=300)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_glucophage_500_a" model="stock.lot">
+            <field name="name">PH019-A</field>
+            <field name="product_id" ref="demo_pharm_glucophage_500"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=510)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_glucophage_500_b" model="stock.lot">
+            <field name="name">PH019-B</field>
+            <field name="product_id" ref="demo_pharm_glucophage_500"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=-10)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_amaryl_2_a" model="stock.lot">
+            <field name="name">PH020-A</field>
+            <field name="product_id" ref="demo_pharm_amaryl_2"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=660)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_amaryl_2_b" model="stock.lot">
+            <field name="name">PH020-B</field>
+            <field name="product_id" ref="demo_pharm_amaryl_2"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=360)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_concor_5_a" model="stock.lot">
+            <field name="name">PH021-A</field>
+            <field name="product_id" ref="demo_pharm_concor_5"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=810)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_concor_5_b" model="stock.lot">
+            <field name="name">PH021-B</field>
+            <field name="product_id" ref="demo_pharm_concor_5"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=210)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_ator_20_a" model="stock.lot">
+            <field name="name">PH022-A</field>
+            <field name="product_id" ref="demo_pharm_ator_20"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=420)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_ator_20_b" model="stock.lot">
+            <field name="name">PH022-B</field>
+            <field name="product_id" ref="demo_pharm_ator_20"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=420)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_osteocare_a" model="stock.lot">
+            <field name="name">PH023-A</field>
+            <field name="product_id" ref="demo_pharm_osteocare"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=570)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_osteocare_b" model="stock.lot">
+            <field name="name">PH023-B</field>
+            <field name="product_id" ref="demo_pharm_osteocare"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=270)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_vidrop_a" model="stock.lot">
+            <field name="name">PH024-A</field>
+            <field name="product_id" ref="demo_pharm_vidrop"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=720)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_vidrop_b" model="stock.lot">
+            <field name="name">PH024-B</field>
+            <field name="product_id" ref="demo_pharm_vidrop"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=120)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_cetal_syrup_a" model="stock.lot">
+            <field name="name">PH025-A</field>
+            <field name="product_id" ref="demo_pharm_cetal_syrup"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=870)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_cetal_syrup_b" model="stock.lot">
+            <field name="name">PH025-B</field>
+            <field name="product_id" ref="demo_pharm_cetal_syrup"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=330)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_brufen_syrup_a" model="stock.lot">
+            <field name="name">PH026-A</field>
+            <field name="product_id" ref="demo_pharm_brufen_syrup"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=480)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_lot_brufen_syrup_b" model="stock.lot">
+            <field name="name">PH026-B</field>
+            <field name="product_id" ref="demo_pharm_brufen_syrup"/>
+            <field name="expiration_date" eval="(DateTime.today() + relativedelta(days=180)).strftime('%Y-%m-%d 00:00:00')"/>
+        </record>
+        <record id="demo_quant_lot_panadol_advance_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_panadol_advance"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_panadol_advance_a"/>
+            <field name="inventory_quantity" eval="84"/>
+        </record>
+        <record id="demo_quant_lot_panadol_advance_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_panadol_advance"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_panadol_advance_b"/>
+            <field name="inventory_quantity" eval="36"/>
+        </record>
+        <record id="demo_quant_lot_panadol_extra_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_panadol_extra"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_panadol_extra_a"/>
+            <field name="inventory_quantity" eval="70"/>
+        </record>
+        <record id="demo_quant_lot_panadol_extra_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_panadol_extra"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_panadol_extra_b"/>
+            <field name="inventory_quantity" eval="30"/>
+        </record>
+        <record id="demo_quant_lot_brufen_400_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_brufen_400"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_brufen_400_a"/>
+            <field name="inventory_quantity" eval="56"/>
+        </record>
+        <record id="demo_quant_lot_brufen_400_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_brufen_400"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_brufen_400_b"/>
+            <field name="inventory_quantity" eval="24"/>
+        </record>
+        <record id="demo_quant_lot_cataflam_50_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_cataflam_50"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_cataflam_50_a"/>
+            <field name="inventory_quantity" eval="56"/>
+        </record>
+        <record id="demo_quant_lot_cataflam_50_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_cataflam_50"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_cataflam_50_b"/>
+            <field name="inventory_quantity" eval="24"/>
+        </record>
+        <record id="demo_quant_lot_voltaren_emulgel_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_voltaren_emulgel"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_voltaren_emulgel_a"/>
+            <field name="inventory_quantity" eval="28"/>
+        </record>
+        <record id="demo_quant_lot_voltaren_emulgel_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_voltaren_emulgel"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_voltaren_emulgel_b"/>
+            <field name="inventory_quantity" eval="12"/>
+        </record>
+        <record id="demo_quant_lot_augmentin_1g_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_augmentin_1g"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_augmentin_1g_a"/>
+            <field name="inventory_quantity" eval="35"/>
+        </record>
+        <record id="demo_quant_lot_augmentin_1g_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_augmentin_1g"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_augmentin_1g_b"/>
+            <field name="inventory_quantity" eval="15"/>
+        </record>
+        <record id="demo_quant_lot_xithrone_500_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_xithrone_500"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_xithrone_500_a"/>
+            <field name="inventory_quantity" eval="42"/>
+        </record>
+        <record id="demo_quant_lot_xithrone_500_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_xithrone_500"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_xithrone_500_b"/>
+            <field name="inventory_quantity" eval="18"/>
+        </record>
+        <record id="demo_quant_lot_ciprofar_500_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_ciprofar_500"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_ciprofar_500_a"/>
+            <field name="inventory_quantity" eval="35"/>
+        </record>
+        <record id="demo_quant_lot_ciprofar_500_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_ciprofar_500"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_ciprofar_500_b"/>
+            <field name="inventory_quantity" eval="15"/>
+        </record>
+        <record id="demo_quant_lot_flagyl_500_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_flagyl_500"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_flagyl_500_a"/>
+            <field name="inventory_quantity" eval="42"/>
+        </record>
+        <record id="demo_quant_lot_flagyl_500_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_flagyl_500"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_flagyl_500_b"/>
+            <field name="inventory_quantity" eval="18"/>
+        </record>
+        <record id="demo_quant_lot_congestal_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_congestal"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_congestal_a"/>
+            <field name="inventory_quantity" eval="105"/>
+        </record>
+        <record id="demo_quant_lot_congestal_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_congestal"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_congestal_b"/>
+            <field name="inventory_quantity" eval="45"/>
+        </record>
+        <record id="demo_quant_lot_telfast_120_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_telfast_120"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_telfast_120_a"/>
+            <field name="inventory_quantity" eval="35"/>
+        </record>
+        <record id="demo_quant_lot_telfast_120_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_telfast_120"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_telfast_120_b"/>
+            <field name="inventory_quantity" eval="15"/>
+        </record>
+        <record id="demo_quant_lot_zyrtec_10_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_zyrtec_10"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_zyrtec_10_a"/>
+            <field name="inventory_quantity" eval="35"/>
+        </record>
+        <record id="demo_quant_lot_zyrtec_10_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_zyrtec_10"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_zyrtec_10_b"/>
+            <field name="inventory_quantity" eval="15"/>
+        </record>
+        <record id="demo_quant_lot_otrivin_adult_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_otrivin_adult"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_otrivin_adult_a"/>
+            <field name="inventory_quantity" eval="42"/>
+        </record>
+        <record id="demo_quant_lot_otrivin_adult_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_otrivin_adult"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_otrivin_adult_b"/>
+            <field name="inventory_quantity" eval="18"/>
+        </record>
+        <record id="demo_quant_lot_prospan_syrup_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_prospan_syrup"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_prospan_syrup_a"/>
+            <field name="inventory_quantity" eval="28"/>
+        </record>
+        <record id="demo_quant_lot_prospan_syrup_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_prospan_syrup"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_prospan_syrup_b"/>
+            <field name="inventory_quantity" eval="12"/>
+        </record>
+        <record id="demo_quant_lot_antinal_200_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_antinal_200"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_antinal_200_a"/>
+            <field name="inventory_quantity" eval="70"/>
+        </record>
+        <record id="demo_quant_lot_antinal_200_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_antinal_200"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_antinal_200_b"/>
+            <field name="inventory_quantity" eval="30"/>
+        </record>
+        <record id="demo_quant_lot_nexium_40_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_nexium_40"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_nexium_40_a"/>
+            <field name="inventory_quantity" eval="28"/>
+        </record>
+        <record id="demo_quant_lot_nexium_40_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_nexium_40"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_nexium_40_b"/>
+            <field name="inventory_quantity" eval="12"/>
+        </record>
+        <record id="demo_quant_lot_motilium_10_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_motilium_10"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_motilium_10_a"/>
+            <field name="inventory_quantity" eval="35"/>
+        </record>
+        <record id="demo_quant_lot_motilium_10_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_motilium_10"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_motilium_10_b"/>
+            <field name="inventory_quantity" eval="15"/>
+        </record>
+        <record id="demo_quant_lot_gaviscon_chew_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_gaviscon_chew"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_gaviscon_chew_a"/>
+            <field name="inventory_quantity" eval="28"/>
+        </record>
+        <record id="demo_quant_lot_gaviscon_chew_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_gaviscon_chew"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_gaviscon_chew_b"/>
+            <field name="inventory_quantity" eval="12"/>
+        </record>
+        <record id="demo_quant_lot_glucophage_500_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_glucophage_500"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_glucophage_500_a"/>
+            <field name="inventory_quantity" eval="56"/>
+        </record>
+        <record id="demo_quant_lot_glucophage_500_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_glucophage_500"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_glucophage_500_b"/>
+            <field name="inventory_quantity" eval="24"/>
+        </record>
+        <record id="demo_quant_lot_amaryl_2_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_amaryl_2"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_amaryl_2_a"/>
+            <field name="inventory_quantity" eval="35"/>
+        </record>
+        <record id="demo_quant_lot_amaryl_2_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_amaryl_2"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_amaryl_2_b"/>
+            <field name="inventory_quantity" eval="15"/>
+        </record>
+        <record id="demo_quant_lot_concor_5_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_concor_5"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_concor_5_a"/>
+            <field name="inventory_quantity" eval="35"/>
+        </record>
+        <record id="demo_quant_lot_concor_5_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_concor_5"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_concor_5_b"/>
+            <field name="inventory_quantity" eval="15"/>
+        </record>
+        <record id="demo_quant_lot_ator_20_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_ator_20"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_ator_20_a"/>
+            <field name="inventory_quantity" eval="28"/>
+        </record>
+        <record id="demo_quant_lot_ator_20_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_ator_20"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_ator_20_b"/>
+            <field name="inventory_quantity" eval="12"/>
+        </record>
+        <record id="demo_quant_lot_osteocare_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_osteocare"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_osteocare_a"/>
+            <field name="inventory_quantity" eval="28"/>
+        </record>
+        <record id="demo_quant_lot_osteocare_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_osteocare"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_osteocare_b"/>
+            <field name="inventory_quantity" eval="12"/>
+        </record>
+        <record id="demo_quant_lot_vidrop_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_vidrop"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_vidrop_a"/>
+            <field name="inventory_quantity" eval="42"/>
+        </record>
+        <record id="demo_quant_lot_vidrop_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_vidrop"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_vidrop_b"/>
+            <field name="inventory_quantity" eval="18"/>
+        </record>
+        <record id="demo_quant_lot_cetal_syrup_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_cetal_syrup"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_cetal_syrup_a"/>
+            <field name="inventory_quantity" eval="56"/>
+        </record>
+        <record id="demo_quant_lot_cetal_syrup_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_cetal_syrup"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_cetal_syrup_b"/>
+            <field name="inventory_quantity" eval="24"/>
+        </record>
+        <record id="demo_quant_lot_brufen_syrup_a" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_brufen_syrup"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="lot_id" ref="demo_lot_brufen_syrup_a"/>
+            <field name="inventory_quantity" eval="42"/>
+        </record>
+        <record id="demo_quant_lot_brufen_syrup_b" model="stock.quant">
+            <field name="product_id" ref="demo_pharm_brufen_syrup"/>
+            <field name="location_id" ref="stock_location_pharmacy"/>
+            <field name="lot_id" ref="demo_lot_brufen_syrup_b"/>
+            <field name="inventory_quantity" eval="18"/>
+        </record>
+        <function model="stock.quant" name="action_apply_inventory">
+            <function model="stock.quant" name="search" eval="[[('id', 'in', [ref('demo_quant_lot_panadol_advance_a'), ref('demo_quant_lot_panadol_advance_b'), ref('demo_quant_lot_panadol_extra_a'), ref('demo_quant_lot_panadol_extra_b'), ref('demo_quant_lot_brufen_400_a'), ref('demo_quant_lot_brufen_400_b'), ref('demo_quant_lot_cataflam_50_a'), ref('demo_quant_lot_cataflam_50_b'), ref('demo_quant_lot_voltaren_emulgel_a'), ref('demo_quant_lot_voltaren_emulgel_b'), ref('demo_quant_lot_augmentin_1g_a'), ref('demo_quant_lot_augmentin_1g_b'), ref('demo_quant_lot_xithrone_500_a'), ref('demo_quant_lot_xithrone_500_b'), ref('demo_quant_lot_ciprofar_500_a'), ref('demo_quant_lot_ciprofar_500_b'), ref('demo_quant_lot_flagyl_500_a'), ref('demo_quant_lot_flagyl_500_b'), ref('demo_quant_lot_congestal_a'), ref('demo_quant_lot_congestal_b'), ref('demo_quant_lot_telfast_120_a'), ref('demo_quant_lot_telfast_120_b'), ref('demo_quant_lot_zyrtec_10_a'), ref('demo_quant_lot_zyrtec_10_b'), ref('demo_quant_lot_otrivin_adult_a'), ref('demo_quant_lot_otrivin_adult_b'), ref('demo_quant_lot_prospan_syrup_a'), ref('demo_quant_lot_prospan_syrup_b'), ref('demo_quant_lot_antinal_200_a'), ref('demo_quant_lot_antinal_200_b'), ref('demo_quant_lot_nexium_40_a'), ref('demo_quant_lot_nexium_40_b'), ref('demo_quant_lot_motilium_10_a'), ref('demo_quant_lot_motilium_10_b'), ref('demo_quant_lot_gaviscon_chew_a'), ref('demo_quant_lot_gaviscon_chew_b'), ref('demo_quant_lot_glucophage_500_a'), ref('demo_quant_lot_glucophage_500_b'), ref('demo_quant_lot_amaryl_2_a'), ref('demo_quant_lot_amaryl_2_b'), ref('demo_quant_lot_concor_5_a'), ref('demo_quant_lot_concor_5_b'), ref('demo_quant_lot_ator_20_a'), ref('demo_quant_lot_ator_20_b'), ref('demo_quant_lot_osteocare_a'), ref('demo_quant_lot_osteocare_b'), ref('demo_quant_lot_vidrop_a'), ref('demo_quant_lot_vidrop_b'), ref('demo_quant_lot_cetal_syrup_a'), ref('demo_quant_lot_cetal_syrup_b'), ref('demo_quant_lot_brufen_syrup_a'), ref('demo_quant_lot_brufen_syrup_b')])]]"/>
+        </function>
+        <record id="demo_pharmacy_request_1" model="stock.picking">
+            <field name="picking_type_id" ref="picking_type_pharmacy_request"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock_location_pharmacy"/>
+            <field name="origin">طلب الصيدلية الأسبوعي</field>
+            <field name="move_ids" eval="[(0, 0, {'product_id': ref('demo_pharm_panadol_advance'), 'product_uom_qty': 20, 'uom_id': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock_location_pharmacy')}), (0, 0, {'product_id': ref('demo_pharm_congestal'), 'product_uom_qty': 30, 'uom_id': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock_location_pharmacy')}), (0, 0, {'product_id': ref('demo_pharm_augmentin_1g'), 'product_uom_qty': 10, 'uom_id': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock_location_pharmacy')}), (0, 0, {'product_id': ref('demo_pharm_antinal_200'), 'product_uom_qty': 20, 'uom_id': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock_location_pharmacy')})]"/>
+        </record>
+        <record id="demo_dept_issue_er" model="stock.picking">
+            <field name="picking_type_id" ref="picking_type_department_issue"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock_location_dept_emergency"/>
+            <field name="origin">صرف لقسم الطوارئ</field>
+            <field name="move_ids" eval="[(0, 0, {'product_id': ref('demo_product_med001'), 'product_uom_qty': 40, 'uom_id': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock_location_dept_emergency')}), (0, 0, {'product_id': ref('demo_product_med003'), 'product_uom_qty': 20, 'uom_id': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock_location_dept_emergency')}), (0, 0, {'product_id': ref('demo_pharm_cataflam_50'), 'product_uom_qty': 10, 'uom_id': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock_location_dept_emergency')})]"/>
+        </record>
+        <record id="demo_dept_issue_or" model="stock.picking">
+            <field name="picking_type_id" ref="picking_type_department_issue"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock_location_dept_operating"/>
+            <field name="origin">صرف لغرفة العمليات - عملية عظام</field>
+            <field name="move_ids" eval="[(0, 0, {'product_id': ref('demo_product_med004'), 'product_uom_qty': 4, 'uom_id': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock_location_dept_operating')}), (0, 0, {'product_id': ref('demo_product_med006'), 'product_uom_qty': 30, 'uom_id': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock_location_dept_operating')}), (0, 0, {'product_id': ref('demo_pharm_augmentin_1g'), 'product_uom_qty': 5, 'uom_id': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock_location_dept_operating')})]"/>
+        </record>
+        <function model="stock.picking" name="action_confirm" eval="[[ref('demo_pharmacy_request_1'), ref('demo_dept_issue_er'), ref('demo_dept_issue_or')]]"/>
+        <function model="stock.picking" name="action_assign" eval="[[ref('demo_pharmacy_request_1'), ref('demo_dept_issue_er'), ref('demo_dept_issue_or')]]"/>
+    </data>
+</odoo>

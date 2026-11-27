@@ -1,0 +1,897 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="demo_doctor_ahmed" model="res.partner">
+            <field name="x_specialty_id" ref="specialty_emergency"/>
+            <field name="name">د. أحمد حسن</field>
+            <field name="function">طبيب طوارئ</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_doctor')])]"/>
+            <field name="city">القاهرة</field>
+        </record>
+        <record id="demo_doctor_mona" model="res.partner">
+            <field name="x_specialty_id" ref="specialty_obgyn"/>
+            <field name="x_doctor_extra_fee" eval="150"/>
+            <field name="name">د. منى صالح</field>
+            <field name="function">استشاري نساء وتوليد</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_doctor')])]"/>
+            <field name="city">القاهرة</field>
+        </record>
+        <record id="demo_doctor_khaled" model="res.partner">
+            <field name="x_specialty_id" ref="specialty_internal"/>
+            <field name="name">د. خالد مصطفى</field>
+            <field name="function">استشاري باطنة</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_doctor')])]"/>
+            <field name="city">القاهرة</field>
+        </record>
+        <record id="demo_doctor_sara" model="res.partner">
+            <field name="x_specialty_id" ref="specialty_pediatrics"/>
+            <field name="name">د. سارة فتحي</field>
+            <field name="function">طبيبة أطفال</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_doctor')])]"/>
+            <field name="city">القاهرة</field>
+        </record>
+        <record id="demo_doctor_omar" model="res.partner">
+            <field name="x_specialty_id" ref="specialty_orthopedics"/>
+            <field name="x_doctor_extra_fee" eval="200"/>
+            <field name="name">د. عمر نبيل</field>
+            <field name="function">جراح عظام</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_doctor')])]"/>
+            <field name="city">القاهرة</field>
+        </record>
+        <record id="demo_doctor_hany" model="res.partner">
+            <field name="x_specialty_id" ref="specialty_cardiology"/>
+            <field name="x_doctor_extra_fee" eval="300"/>
+            <field name="name">د. هاني عادل</field>
+            <field name="function">استشاري قلب</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_doctor')])]"/>
+            <field name="city">القاهرة</field>
+        </record>
+        <record id="exam_type_birth" model="x_hotel_exam_type">
+            <field name="x_doctor_ids" eval="[(6, 0, [ref('demo_doctor_mona')])]"/>
+        </record>
+        <record id="exam_type_emergency" model="x_hotel_exam_type">
+            <field name="x_doctor_ids" eval="[(6, 0, [ref('demo_doctor_ahmed')])]"/>
+        </record>
+        <record id="exam_type_general" model="x_hotel_exam_type">
+            <field name="x_doctor_ids" eval="[(6, 0, [ref('demo_doctor_ahmed'), ref('demo_doctor_khaled')])]"/>
+        </record>
+        <record id="exam_type_internal" model="x_hotel_exam_type">
+            <field name="x_doctor_ids" eval="[(6, 0, [ref('demo_doctor_hany'), ref('demo_doctor_khaled')])]"/>
+        </record>
+        <record id="exam_type_pediatrics" model="x_hotel_exam_type">
+            <field name="x_doctor_ids" eval="[(6, 0, [ref('demo_doctor_sara')])]"/>
+        </record>
+        <record id="exam_type_orthopedics" model="x_hotel_exam_type">
+            <field name="x_doctor_ids" eval="[(6, 0, [ref('demo_doctor_omar')])]"/>
+        </record>
+        <record id="exam_type_cardiology" model="x_hotel_exam_type">
+            <field name="x_doctor_ids" eval="[(6, 0, [ref('demo_doctor_hany')])]"/>
+        </record>
+        <record id="demo_schedule_ahmed_sat" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_ahmed"/>
+            <field name="x_weekday">5</field>
+            <field name="x_start" eval="8"/>
+            <field name="x_end" eval="20"/>
+        </record>
+        <record id="demo_schedule_ahmed_sun" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_ahmed"/>
+            <field name="x_weekday">6</field>
+            <field name="x_start" eval="8"/>
+            <field name="x_end" eval="20"/>
+        </record>
+        <record id="demo_schedule_ahmed_mon" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_ahmed"/>
+            <field name="x_weekday">0</field>
+            <field name="x_start" eval="8"/>
+            <field name="x_end" eval="20"/>
+        </record>
+        <record id="demo_schedule_ahmed_tue" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_ahmed"/>
+            <field name="x_weekday">1</field>
+            <field name="x_start" eval="8"/>
+            <field name="x_end" eval="20"/>
+        </record>
+        <record id="demo_schedule_ahmed_wed" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_ahmed"/>
+            <field name="x_weekday">2</field>
+            <field name="x_start" eval="8"/>
+            <field name="x_end" eval="20"/>
+        </record>
+        <record id="demo_schedule_ahmed_thu" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_ahmed"/>
+            <field name="x_weekday">3</field>
+            <field name="x_start" eval="8"/>
+            <field name="x_end" eval="20"/>
+        </record>
+        <record id="demo_schedule_ahmed_fri" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_ahmed"/>
+            <field name="x_weekday">4</field>
+            <field name="x_start" eval="8"/>
+            <field name="x_end" eval="20"/>
+        </record>
+        <record id="demo_schedule_mona_sat" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_mona"/>
+            <field name="x_weekday">5</field>
+            <field name="x_start" eval="10"/>
+            <field name="x_end" eval="15"/>
+        </record>
+        <record id="demo_schedule_mona_mon" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_mona"/>
+            <field name="x_weekday">0</field>
+            <field name="x_start" eval="10"/>
+            <field name="x_end" eval="15"/>
+        </record>
+        <record id="demo_schedule_mona_wed" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_mona"/>
+            <field name="x_weekday">2</field>
+            <field name="x_start" eval="10"/>
+            <field name="x_end" eval="15"/>
+        </record>
+        <record id="demo_schedule_khaled_sat" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_khaled"/>
+            <field name="x_weekday">5</field>
+            <field name="x_start" eval="9"/>
+            <field name="x_end" eval="14"/>
+        </record>
+        <record id="demo_schedule_khaled_sun" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_khaled"/>
+            <field name="x_weekday">6</field>
+            <field name="x_start" eval="9"/>
+            <field name="x_end" eval="14"/>
+        </record>
+        <record id="demo_schedule_khaled_mon" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_khaled"/>
+            <field name="x_weekday">0</field>
+            <field name="x_start" eval="9"/>
+            <field name="x_end" eval="14"/>
+        </record>
+        <record id="demo_schedule_khaled_tue" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_khaled"/>
+            <field name="x_weekday">1</field>
+            <field name="x_start" eval="9"/>
+            <field name="x_end" eval="14"/>
+        </record>
+        <record id="demo_schedule_khaled_wed" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_khaled"/>
+            <field name="x_weekday">2</field>
+            <field name="x_start" eval="9"/>
+            <field name="x_end" eval="14"/>
+        </record>
+        <record id="demo_schedule_khaled_thu" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_khaled"/>
+            <field name="x_weekday">3</field>
+            <field name="x_start" eval="9"/>
+            <field name="x_end" eval="14"/>
+        </record>
+        <record id="demo_schedule_sara_sun" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_sara"/>
+            <field name="x_weekday">6</field>
+            <field name="x_start" eval="16"/>
+            <field name="x_end" eval="21"/>
+        </record>
+        <record id="demo_schedule_sara_tue" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_sara"/>
+            <field name="x_weekday">1</field>
+            <field name="x_start" eval="16"/>
+            <field name="x_end" eval="21"/>
+        </record>
+        <record id="demo_schedule_sara_wed" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_sara"/>
+            <field name="x_weekday">2</field>
+            <field name="x_start" eval="16"/>
+            <field name="x_end" eval="21"/>
+        </record>
+        <record id="demo_schedule_sara_thu" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_sara"/>
+            <field name="x_weekday">3</field>
+            <field name="x_start" eval="16"/>
+            <field name="x_end" eval="21"/>
+        </record>
+        <record id="demo_schedule_omar_sat" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_omar"/>
+            <field name="x_weekday">5</field>
+            <field name="x_start" eval="17"/>
+            <field name="x_end" eval="21"/>
+        </record>
+        <record id="demo_schedule_omar_mon" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_omar"/>
+            <field name="x_weekday">0</field>
+            <field name="x_start" eval="17"/>
+            <field name="x_end" eval="21"/>
+        </record>
+        <record id="demo_schedule_omar_wed" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_omar"/>
+            <field name="x_weekday">2</field>
+            <field name="x_start" eval="17"/>
+            <field name="x_end" eval="21"/>
+        </record>
+        <record id="demo_schedule_hany_sun" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_hany"/>
+            <field name="x_weekday">6</field>
+            <field name="x_start" eval="11"/>
+            <field name="x_end" eval="16"/>
+        </record>
+        <record id="demo_schedule_hany_tue" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_hany"/>
+            <field name="x_weekday">1</field>
+            <field name="x_start" eval="11"/>
+            <field name="x_end" eval="16"/>
+        </record>
+        <record id="demo_schedule_hany_wed" model="x_hotel_doctor_schedule">
+            <field name="x_doctor_id" ref="demo_doctor_hany"/>
+            <field name="x_weekday">2</field>
+            <field name="x_start" eval="11"/>
+            <field name="x_end" eval="16"/>
+        </record>
+        <record id="demo_room_101" model="x_hotel_room">
+            <field name="x_name">101</field>
+            <field name="x_room_type_id" ref="room_type_private"/>
+            <field name="x_floor">1</field>
+            <field name="x_price" eval="1800"/>
+            <field name="x_capacity" eval="1"/>
+            <field name="x_state">occupied</field>
+        </record>
+        <record id="demo_room_102" model="x_hotel_room">
+            <field name="x_name">102</field>
+            <field name="x_room_type_id" ref="room_type_private"/>
+            <field name="x_floor">1</field>
+            <field name="x_price" eval="1800"/>
+            <field name="x_capacity" eval="1"/>
+        </record>
+        <record id="demo_room_103" model="x_hotel_room">
+            <field name="x_name">103</field>
+            <field name="x_room_type_id" ref="room_type_private"/>
+            <field name="x_floor">1</field>
+            <field name="x_price" eval="1800"/>
+            <field name="x_capacity" eval="1"/>
+        </record>
+        <record id="demo_room_201" model="x_hotel_room">
+            <field name="x_name">201</field>
+            <field name="x_room_type_id" ref="room_type_ward"/>
+            <field name="x_floor">2</field>
+            <field name="x_price" eval="900"/>
+            <field name="x_capacity" eval="4"/>
+        </record>
+        <record id="demo_room_202" model="x_hotel_room">
+            <field name="x_name">202</field>
+            <field name="x_room_type_id" ref="room_type_ward"/>
+            <field name="x_floor">2</field>
+            <field name="x_price" eval="900"/>
+            <field name="x_capacity" eval="4"/>
+        </record>
+        <record id="demo_room_301" model="x_hotel_room">
+            <field name="x_name">301</field>
+            <field name="x_room_type_id" ref="room_type_vip"/>
+            <field name="x_floor">3</field>
+            <field name="x_price" eval="3500"/>
+            <field name="x_capacity" eval="2"/>
+            <field name="x_state">occupied</field>
+        </record>
+        <record id="demo_dept_emergency" model="res.partner">
+            <field name="name">قسم الطوارئ</field>
+            <field name="is_company" eval="True"/>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_department')])]"/>
+            <field name="city">القاهرة</field>
+        </record>
+        <record id="demo_dept_icu" model="res.partner">
+            <field name="name">العناية المركزة</field>
+            <field name="is_company" eval="True"/>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_department')])]"/>
+            <field name="city">القاهرة</field>
+        </record>
+        <record id="demo_dept_ot" model="res.partner">
+            <field name="name">غرفة العمليات</field>
+            <field name="is_company" eval="True"/>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_department')])]"/>
+            <field name="city">القاهرة</field>
+        </record>
+        <record id="demo_dept_pediatrics" model="res.partner">
+            <field name="name">قسم الأطفال</field>
+            <field name="is_company" eval="True"/>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_department')])]"/>
+            <field name="city">القاهرة</field>
+        </record>
+        <record id="demo_dept_inpatient" model="res.partner">
+            <field name="name">القسم الداخلي</field>
+            <field name="is_company" eval="True"/>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_department')])]"/>
+            <field name="city">القاهرة</field>
+        </record>
+        <record id="demo_product_med001" model="product.product">
+            <field name="name">سرنجة 5 مل</field>
+            <field name="default_code">MED-001</field>
+            <field name="barcode">2900100000017</field>
+            <field name="categ_id" ref="product_category_medical_supplies"/>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price" eval="2.5"/>
+            <field name="list_price" eval="5"/>
+        </record>
+        <record id="demo_product_med002" model="product.product">
+            <field name="name">سرنجة إنسولين 1 مل</field>
+            <field name="default_code">MED-002</field>
+            <field name="barcode">2900100000024</field>
+            <field name="categ_id" ref="product_category_medical_supplies"/>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price" eval="3"/>
+            <field name="list_price" eval="6"/>
+        </record>
+        <record id="demo_product_med003" model="product.product">
+            <field name="name">كانيولا وريدية 20G</field>
+            <field name="default_code">MED-003</field>
+            <field name="barcode">2900100000031</field>
+            <field name="categ_id" ref="product_category_medical_supplies"/>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price" eval="12"/>
+            <field name="list_price" eval="25"/>
+        </record>
+        <record id="demo_product_med004" model="product.product">
+            <field name="name">جوانتي جراحي - علبة 100</field>
+            <field name="default_code">MED-004</field>
+            <field name="barcode">2900100000048</field>
+            <field name="categ_id" ref="product_category_medical_supplies"/>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price" eval="180"/>
+            <field name="list_price" eval="260"/>
+        </record>
+        <record id="demo_product_med005" model="product.product">
+            <field name="name">كمامة 3 طبقات - علبة 50</field>
+            <field name="default_code">MED-005</field>
+            <field name="barcode">2900100000055</field>
+            <field name="categ_id" ref="product_category_medical_supplies"/>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price" eval="60"/>
+            <field name="list_price" eval="95"/>
+        </record>
+        <record id="demo_product_med006" model="product.product">
+            <field name="name">شاش معقم 10×10 سم</field>
+            <field name="default_code">MED-006</field>
+            <field name="barcode">2900100000062</field>
+            <field name="categ_id" ref="product_category_medical_supplies"/>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price" eval="4"/>
+            <field name="list_price" eval="8"/>
+        </record>
+        <record id="demo_product_med007" model="product.product">
+            <field name="name">قطن كحول - علبة 100</field>
+            <field name="default_code">MED-007</field>
+            <field name="barcode">2900100000079</field>
+            <field name="categ_id" ref="product_category_medical_supplies"/>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price" eval="35"/>
+            <field name="list_price" eval="55"/>
+        </record>
+        <record id="demo_product_med008" model="product.product">
+            <field name="name">بلاستر طبي</field>
+            <field name="default_code">MED-008</field>
+            <field name="barcode">2900100000086</field>
+            <field name="categ_id" ref="product_category_medical_supplies"/>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price" eval="15"/>
+            <field name="list_price" eval="25"/>
+        </record>
+        <record id="demo_product_med009" model="product.product">
+            <field name="name">أنبوبة سحب دم EDTA</field>
+            <field name="default_code">MED-009</field>
+            <field name="barcode">2900100000093</field>
+            <field name="categ_id" ref="product_category_medical_supplies"/>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price" eval="3"/>
+            <field name="list_price" eval="6"/>
+        </record>
+        <record id="demo_product_med101" model="product.product">
+            <field name="name">محلول ملح 0.9% 500 مل</field>
+            <field name="default_code">MED-101</field>
+            <field name="barcode">2900100000109</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price" eval="18"/>
+            <field name="list_price" eval="30"/>
+        </record>
+        <record id="demo_product_med102" model="product.product">
+            <field name="name">باراسيتامول 500 مجم - 20 قرص</field>
+            <field name="default_code">MED-102</field>
+            <field name="barcode">2900100000116</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price" eval="20"/>
+            <field name="list_price" eval="32"/>
+        </record>
+        <record id="demo_product_med103" model="product.product">
+            <field name="name">أموكسيسيلين 500 مجم - 16 كبسولة</field>
+            <field name="default_code">MED-103</field>
+            <field name="barcode">2900100000123</field>
+            <field name="categ_id" ref="product_category_medicines"/>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price" eval="45"/>
+            <field name="list_price" eval="70"/>
+        </record>
+        <record id="demo_patient_mohamed" model="res.partner">
+            <field name="name">محمد علي</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_patient')])]"/>
+            <field name="city">القاهرة</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="demo_patient_fatma" model="res.partner">
+            <field name="name">فاطمة إبراهيم</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_patient')])]"/>
+            <field name="city">القاهرة</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="demo_patient_youssef" model="res.partner">
+            <field name="name">يوسف كمال</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_patient')])]"/>
+            <field name="city">القاهرة</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="demo_patient_nour" model="res.partner">
+            <field name="name">نور السيد</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_patient')])]"/>
+            <field name="city">القاهرة</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="demo_patient_hassan" model="res.partner">
+            <field name="name">حسن محمود</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_patient')])]"/>
+            <field name="city">القاهرة</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="demo_patient_mariam" model="res.partner">
+            <field name="name">مريم عادل</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_patient')])]"/>
+            <field name="city">القاهرة</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="demo_patient_karim" model="res.partner">
+            <field name="name">كريم سمير</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_patient')])]"/>
+            <field name="city">القاهرة</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="demo_patient_laila" model="res.partner">
+            <field name="name">ليلى مصطفى</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_patient')])]"/>
+            <field name="city">القاهرة</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="demo_patient_ahmed" model="res.partner">
+            <field name="name">أحمد طارق</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_patient')])]"/>
+            <field name="city">القاهرة</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="demo_patient_salma" model="res.partner">
+            <field name="name">سلمى هاني</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_patient')])]"/>
+            <field name="city">القاهرة</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="demo_patient_omar" model="res.partner">
+            <field name="name">عمر خليل</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_patient')])]"/>
+            <field name="city">القاهرة</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="demo_patient_heba" model="res.partner">
+            <field name="name">هبة ناصر</field>
+            <field name="category_id" eval="[(6, 0, [ref('partner_tag_patient')])]"/>
+            <field name="city">القاهرة</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="demo_quant_med101" model="stock.quant">
+            <field name="product_id" ref="demo_product_med101"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="inventory_quantity" eval="300"/>
+        </record>
+        <record id="demo_quant_med102" model="stock.quant">
+            <field name="product_id" ref="demo_product_med102"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="inventory_quantity" eval="150"/>
+        </record>
+        <record id="demo_quant_med103" model="stock.quant">
+            <field name="product_id" ref="demo_product_med103"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="inventory_quantity" eval="120"/>
+        </record>
+        <record id="demo_quant_med001" model="stock.quant">
+            <field name="product_id" ref="demo_product_med001"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="inventory_quantity" eval="500"/>
+        </record>
+        <record id="demo_quant_med002" model="stock.quant">
+            <field name="product_id" ref="demo_product_med002"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="inventory_quantity" eval="300"/>
+        </record>
+        <record id="demo_quant_med003" model="stock.quant">
+            <field name="product_id" ref="demo_product_med003"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="inventory_quantity" eval="200"/>
+        </record>
+        <record id="demo_quant_med004" model="stock.quant">
+            <field name="product_id" ref="demo_product_med004"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="inventory_quantity" eval="60"/>
+        </record>
+        <record id="demo_quant_med005" model="stock.quant">
+            <field name="product_id" ref="demo_product_med005"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="inventory_quantity" eval="60"/>
+        </record>
+        <record id="demo_quant_med006" model="stock.quant">
+            <field name="product_id" ref="demo_product_med006"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="inventory_quantity" eval="500"/>
+        </record>
+        <record id="demo_quant_med007" model="stock.quant">
+            <field name="product_id" ref="demo_product_med007"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="inventory_quantity" eval="40"/>
+        </record>
+        <record id="demo_quant_med008" model="stock.quant">
+            <field name="product_id" ref="demo_product_med008"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="inventory_quantity" eval="100"/>
+        </record>
+        <record id="demo_quant_med009" model="stock.quant">
+            <field name="product_id" ref="demo_product_med009"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="inventory_quantity" eval="400"/>
+        </record>
+        <function model="stock.quant" name="action_apply_inventory">
+            <function model="stock.quant" name="search" eval="[[('id', 'in', [ref('demo_quant_med101'), ref('demo_quant_med102'), ref('demo_quant_med103'), ref('demo_quant_med001'), ref('demo_quant_med002'), ref('demo_quant_med003'), ref('demo_quant_med004'), ref('demo_quant_med005'), ref('demo_quant_med006'), ref('demo_quant_med007'), ref('demo_quant_med008'), ref('demo_quant_med009')])]]"/>
+        </function>
+        <record id="demo_appointment_01" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_mohamed"/>
+            <field name="x_gender">male</field>
+            <field name="x_birth_date">1981-03-14</field>
+            <field name="x_exam_type_id" ref="exam_type_internal"/>
+            <field name="x_doctor_id" ref="demo_doctor_khaled"/>
+            <field name="x_appointment_date" eval="(DateTime.today() + relativedelta(days=-17)).strftime('%Y-%m-%d')"/>
+            <field name="x_slot">09:00</field>
+            <field name="x_priority">0</field>
+            <field name="x_payment_method">insurance</field>
+            <field name="x_insurance_company">مصر للتأمين</field>
+            <field name="x_insurance_number">NC-2026-0417</field>
+            <field name="x_source">backend</field>
+            <field name="x_medical_notes">متابعة دورية: ضغط الدم والسكر.</field>
+            <field name="x_state">done</field>
+            <field name="x_diagnosis">ارتفاع ضغط الدم والسكري من النوع الثاني - متابعة دورية.</field>
+            <field name="x_treatment">تمت مراجعة الأدوية مع نصائح للنظام الغذائي والرياضة.</field>
+            <field name="x_prescription">الاستمرار على العلاج الحالي، وتحليل سكر تراكمي قبل الزيارة القادمة.</field>
+            <field name="x_followup_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+        </record>
+        <record id="demo_appointment_02" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_ahmed"/>
+            <field name="x_gender">male</field>
+            <field name="x_birth_date">1971-12-01</field>
+            <field name="x_exam_type_id" ref="exam_type_internal"/>
+            <field name="x_doctor_id" ref="demo_doctor_khaled"/>
+            <field name="x_appointment_date" eval="(DateTime.today() + relativedelta(days=-10)).strftime('%Y-%m-%d')"/>
+            <field name="x_slot">09:30</field>
+            <field name="x_priority">1</field>
+            <field name="x_payment_method">insurance</field>
+            <field name="x_insurance_company">مصر للتأمين</field>
+            <field name="x_insurance_number">NC-2026-0105</field>
+            <field name="x_source">backend</field>
+            <field name="x_medical_notes">كحة وارتفاع في الحرارة وضيق في التنفس.</field>
+            <field name="x_room_type_id" ref="room_type_ward"/>
+            <field name="x_checkin_date" eval="(DateTime.today() + relativedelta(days=-10)).strftime('%Y-%m-%d')"/>
+            <field name="x_checkout_date" eval="(DateTime.today() + relativedelta(days=-7)).strftime('%Y-%m-%d')"/>
+            <field name="x_state">done</field>
+            <field name="x_diagnosis">التهاب رئوي مكتسب من المجتمع (بسيط).</field>
+            <field name="x_treatment">حجز داخلي 3 ليالٍ: مضاد حيوي ومحاليل بالوريد وعلاج طبيعي للصدر.</field>
+            <field name="x_prescription">أموكسيسيلين 500 مجم كل 8 ساعات لمدة 7 أيام، وباراسيتامول 500 مجم عند اللزوم.</field>
+            <field name="x_followup_date" eval="(DateTime.today() + relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        </record>
+        <record id="demo_appointment_03" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_salma"/>
+            <field name="x_gender">female</field>
+            <field name="x_birth_date">2021-05-30</field>
+            <field name="x_exam_type_id" ref="exam_type_pediatrics"/>
+            <field name="x_doctor_id" ref="demo_doctor_sara"/>
+            <field name="x_appointment_date" eval="(DateTime.today() + relativedelta(days=-7)).strftime('%Y-%m-%d')"/>
+            <field name="x_slot">16:00</field>
+            <field name="x_priority">0</field>
+            <field name="x_payment_method">cash</field>
+            <field name="x_source">website</field>
+            <field name="x_medical_notes">طفح جلدي.</field>
+            <field name="x_state">cancelled</field>
+        </record>
+        <record id="demo_appointment_04" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_karim"/>
+            <field name="x_gender">male</field>
+            <field name="x_birth_date">1988-08-16</field>
+            <field name="x_exam_type_id" ref="exam_type_orthopedics"/>
+            <field name="x_doctor_id" ref="demo_doctor_omar"/>
+            <field name="x_appointment_date" eval="(DateTime.today() + relativedelta(days=-4)).strftime('%Y-%m-%d')"/>
+            <field name="x_slot">18:00</field>
+            <field name="x_priority">0</field>
+            <field name="x_payment_method">card</field>
+            <field name="x_source">backend</field>
+            <field name="x_medical_notes">التواء الكاحل الأيمن أثناء لعب كرة القدم.</field>
+            <field name="x_state">done</field>
+            <field name="x_diagnosis">التواء بالكاحل الأيمن (درجة أولى).</field>
+            <field name="x_treatment">رباط ضاغط وراحة وكمادات ثلج ورفع القدم.</field>
+            <field name="x_prescription">باراسيتامول 500 مجم كل 8 ساعات لمدة 5 أيام.</field>
+            <field name="x_followup_date" eval="(DateTime.today() + relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        </record>
+        <record id="demo_appointment_05" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_laila"/>
+            <field name="x_gender">female</field>
+            <field name="x_birth_date">2000-02-09</field>
+            <field name="x_exam_type_id" ref="exam_type_birth"/>
+            <field name="x_doctor_id" ref="demo_doctor_mona"/>
+            <field name="x_appointment_date" eval="(DateTime.today() + relativedelta(days=-2)).strftime('%Y-%m-%d')"/>
+            <field name="x_slot">10:00</field>
+            <field name="x_priority">0</field>
+            <field name="x_payment_method">cash</field>
+            <field name="x_source">website</field>
+            <field name="x_medical_notes">متابعة حمل دورية - الأسبوع 28.</field>
+            <field name="x_state">done</field>
+            <field name="x_diagnosis">حمل طبيعي - الأسبوع 28.</field>
+            <field name="x_treatment">تمت مراجعة السونار وتحاليل الحمل الروتينية.</field>
+            <field name="x_prescription">حمض الفوليك ومكمل حديد مرة يوميًا.</field>
+            <field name="x_followup_date" eval="(DateTime.today() + relativedelta(days=26)).strftime('%Y-%m-%d')"/>
+        </record>
+        <record id="demo_appointment_06" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_mariam"/>
+            <field name="x_gender">female</field>
+            <field name="x_birth_date">1975-04-28</field>
+            <field name="x_exam_type_id" ref="exam_type_emergency"/>
+            <field name="x_doctor_id" ref="demo_doctor_ahmed"/>
+            <field name="x_appointment_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="x_slot">09:00</field>
+            <field name="x_priority">3</field>
+            <field name="x_payment_method">cash</field>
+            <field name="x_source">backend</field>
+            <field name="x_medical_notes">ألم شديد في البطن منذ الصباح الباكر.</field>
+            <field name="x_state">confirmed</field>
+        </record>
+        <record id="demo_appointment_07" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_mohamed"/>
+            <field name="x_gender">male</field>
+            <field name="x_birth_date">1981-03-14</field>
+            <field name="x_exam_type_id" ref="exam_type_internal"/>
+            <field name="x_doctor_id" ref="demo_doctor_khaled"/>
+            <field name="x_appointment_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="x_slot">10:00</field>
+            <field name="x_priority">0</field>
+            <field name="x_payment_method">insurance</field>
+            <field name="x_insurance_company">مصر للتأمين</field>
+            <field name="x_insurance_number">NC-2026-0417</field>
+            <field name="x_source">backend</field>
+            <field name="x_medical_notes">متابعة: ضبط ضغط الدم والسكر.</field>
+            <field name="x_state">confirmed</field>
+        </record>
+        <record id="demo_appointment_08" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_heba"/>
+            <field name="x_gender">female</field>
+            <field name="x_birth_date">1990-10-19</field>
+            <field name="x_exam_type_id" ref="exam_type_internal"/>
+            <field name="x_doctor_id" ref="demo_doctor_khaled"/>
+            <field name="x_appointment_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="x_slot">10:30</field>
+            <field name="x_priority">0</field>
+            <field name="x_payment_method">card</field>
+            <field name="x_source">backend</field>
+            <field name="x_medical_notes">إرهاق ودوخة منذ أسبوعين.</field>
+            <field name="x_state">done</field>
+            <field name="x_diagnosis">أنيميا نقص الحديد (بسيطة).</field>
+            <field name="x_treatment">تمت مراجعة صورة الدم مع نصائح غذائية.</field>
+            <field name="x_prescription">مكمل حديد مرة يوميًا لمدة 3 أشهر.</field>
+            <field name="x_followup_date" eval="(DateTime.today() + relativedelta(days=28)).strftime('%Y-%m-%d')"/>
+        </record>
+        <record id="demo_appointment_09" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_hassan"/>
+            <field name="x_gender">male</field>
+            <field name="x_birth_date">1964-11-05</field>
+            <field name="x_exam_type_id" ref="exam_type_cardiology"/>
+            <field name="x_doctor_id" ref="demo_doctor_hany"/>
+            <field name="x_appointment_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="x_slot">11:00</field>
+            <field name="x_priority">2</field>
+            <field name="x_payment_method">insurance</field>
+            <field name="x_insurance_company">مصر للتأمين</field>
+            <field name="x_insurance_number">NC-2026-0233</field>
+            <field name="x_source">backend</field>
+            <field name="x_medical_notes">ألم بالصدر مع المجهود - حجز داخلي للملاحظة.</field>
+            <field name="x_room_type_id" ref="room_type_private"/>
+            <field name="x_checkin_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="x_checkout_date" eval="(DateTime.today() + relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+            <field name="x_service_ids" eval="[(6, 0, [ref('service_ecg'), ref('service_nursing')])]"/>
+            <field name="x_state">confirmed</field>
+        </record>
+        <record id="demo_appointment_10" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_fatma"/>
+            <field name="x_gender">female</field>
+            <field name="x_birth_date">1997-06-02</field>
+            <field name="x_exam_type_id" ref="exam_type_birth"/>
+            <field name="x_doctor_id" ref="demo_doctor_mona"/>
+            <field name="x_appointment_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="x_slot">11:30</field>
+            <field name="x_priority">1</field>
+            <field name="x_payment_method">card</field>
+            <field name="x_source">backend</field>
+            <field name="x_medical_notes">ولادة مخططة - الأسبوع 39.</field>
+            <field name="x_room_type_id" ref="room_type_vip"/>
+            <field name="x_checkin_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="x_checkout_date" eval="(DateTime.today() + relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="x_service_ids" eval="[(6, 0, [ref('service_nursing'), ref('service_meals')])]"/>
+            <field name="x_state">confirmed</field>
+        </record>
+        <record id="demo_appointment_11" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_omar"/>
+            <field name="x_gender">male</field>
+            <field name="x_birth_date">1983-07-07</field>
+            <field name="x_exam_type_id" ref="exam_type_general"/>
+            <field name="x_doctor_id" ref="demo_doctor_ahmed"/>
+            <field name="x_appointment_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="x_slot">12:00</field>
+            <field name="x_priority">0</field>
+            <field name="x_payment_method">cash</field>
+            <field name="x_source">backend</field>
+            <field name="x_medical_notes">كشف سنوي.</field>
+            <field name="x_state">new</field>
+        </record>
+        <record id="demo_appointment_12" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_youssef"/>
+            <field name="x_gender">male</field>
+            <field name="x_birth_date">2018-09-20</field>
+            <field name="x_exam_type_id" ref="exam_type_pediatrics"/>
+            <field name="x_doctor_id" ref="demo_doctor_sara"/>
+            <field name="x_appointment_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="x_slot">16:30</field>
+            <field name="x_priority">1</field>
+            <field name="x_payment_method">cash</field>
+            <field name="x_source">website</field>
+            <field name="x_medical_notes">حرارة وكحة منذ 3 أيام.</field>
+            <field name="x_state">new</field>
+        </record>
+        <record id="demo_appointment_13" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_nour"/>
+            <field name="x_gender">female</field>
+            <field name="x_birth_date">1992-01-11</field>
+            <field name="x_exam_type_id" ref="exam_type_orthopedics"/>
+            <field name="x_doctor_id" ref="demo_doctor_omar"/>
+            <field name="x_appointment_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="x_slot">17:00</field>
+            <field name="x_priority">0</field>
+            <field name="x_payment_method">cash</field>
+            <field name="x_source">website</field>
+            <field name="x_medical_notes">ألم بالركبة بعد إصابة رياضية.</field>
+            <field name="x_state">new</field>
+        </record>
+        <record id="demo_appointment_14" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_salma"/>
+            <field name="x_gender">female</field>
+            <field name="x_birth_date">2021-05-30</field>
+            <field name="x_exam_type_id" ref="exam_type_pediatrics"/>
+            <field name="x_doctor_id" ref="demo_doctor_sara"/>
+            <field name="x_appointment_date" eval="(DateTime.today() + relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+            <field name="x_slot">16:00</field>
+            <field name="x_priority">0</field>
+            <field name="x_payment_method">cash</field>
+            <field name="x_source">website</field>
+            <field name="x_medical_notes">طفح جلدي - تمت إعادة الحجز.</field>
+            <field name="x_state">new</field>
+        </record>
+        <record id="demo_appointment_15" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_karim"/>
+            <field name="x_gender">male</field>
+            <field name="x_birth_date">1988-08-16</field>
+            <field name="x_exam_type_id" ref="exam_type_orthopedics"/>
+            <field name="x_doctor_id" ref="demo_doctor_omar"/>
+            <field name="x_appointment_date" eval="(DateTime.today() + relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+            <field name="x_slot">17:30</field>
+            <field name="x_priority">0</field>
+            <field name="x_payment_method">card</field>
+            <field name="x_source">backend</field>
+            <field name="x_medical_notes">متابعة التواء الكاحل.</field>
+            <field name="x_state">confirmed</field>
+        </record>
+        <record id="demo_appointment_16" model="x_hotel_appointment">
+            <field name="x_patient_id" ref="demo_patient_ahmed"/>
+            <field name="x_gender">male</field>
+            <field name="x_birth_date">1971-12-01</field>
+            <field name="x_exam_type_id" ref="exam_type_internal"/>
+            <field name="x_doctor_id" ref="demo_doctor_khaled"/>
+            <field name="x_appointment_date" eval="(DateTime.today() + relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+            <field name="x_slot">10:00</field>
+            <field name="x_priority">0</field>
+            <field name="x_payment_method">insurance</field>
+            <field name="x_insurance_company">مصر للتأمين</field>
+            <field name="x_insurance_number">NC-2026-0105</field>
+            <field name="x_source">backend</field>
+            <field name="x_medical_notes">متابعة بعد الخروج.</field>
+            <field name="x_state">confirmed</field>
+        </record>
+        <record id="demo_booking_01" model="x_hotel_booking">
+            <field name="x_appointment_id" ref="demo_appointment_02"/>
+            <field name="x_patient_name">أحمد طارق</field>
+            <field name="x_room_id" ref="demo_room_201"/>
+            <field name="x_room_type_id" ref="room_type_ward"/>
+            <field name="x_checkin" eval="(DateTime.today() + relativedelta(days=-10)).strftime('%Y-%m-%d')"/>
+            <field name="x_checkout" eval="(DateTime.today() + relativedelta(days=-7)).strftime('%Y-%m-%d')"/>
+            <field name="x_state">checked_out</field>
+            <field name="x_service_line_ids" eval="[(0, 0, {'x_service_id': ref('service_cbc'), 'x_quantity': 1, 'x_date': (DateTime.today() + relativedelta(days=-10)).strftime('%Y-%m-%d')}), (0, 0, {'x_service_id': ref('service_xray'), 'x_quantity': 1, 'x_date': (DateTime.today() + relativedelta(days=-10)).strftime('%Y-%m-%d')}), (0, 0, {'x_service_id': ref('service_nursing'), 'x_quantity': 3, 'x_date': (DateTime.today() + relativedelta(days=-10)).strftime('%Y-%m-%d')}), (0, 0, {'x_service_id': ref('service_meals'), 'x_quantity': 3, 'x_date': (DateTime.today() + relativedelta(days=-10)).strftime('%Y-%m-%d')})]"/>
+        </record>
+        <record id="demo_booking_02" model="x_hotel_booking">
+            <field name="x_appointment_id" ref="demo_appointment_09"/>
+            <field name="x_patient_name">حسن محمود</field>
+            <field name="x_room_id" ref="demo_room_101"/>
+            <field name="x_room_type_id" ref="room_type_private"/>
+            <field name="x_checkin" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="x_checkout" eval="(DateTime.today() + relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+            <field name="x_state">checked_in</field>
+            <field name="x_service_line_ids" eval="[(0, 0, {'x_service_id': ref('service_ecg'), 'x_quantity': 1, 'x_date': DateTime.today().strftime('%Y-%m-%d')}), (0, 0, {'x_service_id': ref('service_nursing'), 'x_quantity': 3, 'x_date': DateTime.today().strftime('%Y-%m-%d')}), (0, 0, {'x_service_id': ref('service_meals'), 'x_quantity': 3, 'x_date': DateTime.today().strftime('%Y-%m-%d')})]"/>
+        </record>
+        <record id="demo_booking_03" model="x_hotel_booking">
+            <field name="x_appointment_id" ref="demo_appointment_10"/>
+            <field name="x_patient_name">فاطمة إبراهيم</field>
+            <field name="x_room_id" ref="demo_room_301"/>
+            <field name="x_room_type_id" ref="room_type_vip"/>
+            <field name="x_checkin" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="x_checkout" eval="(DateTime.today() + relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+            <field name="x_state">checked_in</field>
+            <field name="x_service_line_ids" eval="[(0, 0, {'x_service_id': ref('service_nursing'), 'x_quantity': 2, 'x_date': DateTime.today().strftime('%Y-%m-%d')}), (0, 0, {'x_service_id': ref('service_meals'), 'x_quantity': 2, 'x_date': DateTime.today().strftime('%Y-%m-%d')})]"/>
+        </record>
+        <record id="demo_delivery_er" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_out"/>
+            <field name="partner_id" ref="demo_dept_emergency"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_customers"/>
+            <field name="origin">طلب قسم الطوارئ</field>
+            <field name="scheduled_date" eval="DateTime.today().replace(hour=7, minute=30, second=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="move_ids" eval="[(0, 0, {'product_id': ref('demo_product_med001'), 'product_uom_qty': 50, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')}), (0, 0, {'product_id': ref('demo_product_med003'), 'product_uom_qty': 30, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')}), (0, 0, {'product_id': ref('demo_product_med006'), 'product_uom_qty': 40, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')}), (0, 0, {'product_id': ref('demo_product_med004'), 'product_uom_qty': 5, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')}), (0, 0, {'product_id': ref('demo_product_med101'), 'product_uom_qty': 24, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')})]"/>
+        </record>
+        <record id="demo_delivery_icu" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_out"/>
+            <field name="partner_id" ref="demo_dept_icu"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_customers"/>
+            <field name="origin">طلب العناية المركزة</field>
+            <field name="scheduled_date" eval="DateTime.today().replace(hour=8, minute=0, second=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="move_ids" eval="[(0, 0, {'product_id': ref('demo_product_med101'), 'product_uom_qty': 36, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')}), (0, 0, {'product_id': ref('demo_product_med002'), 'product_uom_qty': 40, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')}), (0, 0, {'product_id': ref('demo_product_med007'), 'product_uom_qty': 4, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')}), (0, 0, {'product_id': ref('demo_product_med005'), 'product_uom_qty': 5, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')}), (0, 0, {'product_id': ref('demo_product_med009'), 'product_uom_qty': 60, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')})]"/>
+        </record>
+        <record id="demo_delivery_ot" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_out"/>
+            <field name="partner_id" ref="demo_dept_ot"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_customers"/>
+            <field name="origin">طلب غرفة العمليات</field>
+            <field name="scheduled_date" eval="DateTime.today().replace(hour=9, minute=0, second=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="move_ids" eval="[(0, 0, {'product_id': ref('demo_product_med004'), 'product_uom_qty': 10, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')}), (0, 0, {'product_id': ref('demo_product_med005'), 'product_uom_qty': 6, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')}), (0, 0, {'product_id': ref('demo_product_med006'), 'product_uom_qty': 80, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')}), (0, 0, {'product_id': ref('demo_product_med008'), 'product_uom_qty': 12, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')})]"/>
+        </record>
+        <record id="demo_delivery_patient_room101" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_out"/>
+            <field name="partner_id" ref="demo_patient_hassan"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_customers"/>
+            <field name="origin">مريض داخلي - غرفة 101</field>
+            <field name="scheduled_date" eval="DateTime.today().replace(hour=10, minute=0, second=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="move_ids" eval="[(0, 0, {'product_id': ref('demo_product_med102'), 'product_uom_qty': 2, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')}), (0, 0, {'product_id': ref('demo_product_med001'), 'product_uom_qty': 4, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')}), (0, 0, {'product_id': ref('demo_product_med101'), 'product_uom_qty': 4, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')}), (0, 0, {'product_id': ref('demo_product_med003'), 'product_uom_qty': 1, 'product_uom': ref('uom.product_uom_unit'), 'location_id': ref('stock.stock_location_stock'), 'location_dest_id': ref('stock.stock_location_customers')})]"/>
+        </record>
+        <!-- 19.0.1.9.0: insurance policies for demo patients -->
+        <record id="demo_insurance_mohamed" model="x_hotel_insurance">
+            <field name="x_name">MISR-100245</field>
+            <field name="x_patient_id" ref="demo_patient_mohamed"/>
+            <field name="x_insurer_id" ref="insurer_misr"/>
+            <field name="x_coverage" eval="80"/>
+            <field name="x_max_amount" eval="50000"/>
+            <field name="x_start_date" eval="(DateTime.today() + relativedelta(months=-6)).strftime('%Y-%m-%d')"/>
+            <field name="x_end_date" eval="(DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')"/>
+            <field name="x_state">active</field>
+        </record>
+        <record id="demo_insurance_laila" model="x_hotel_insurance">
+            <field name="x_name">AXA-100388</field>
+            <field name="x_patient_id" ref="demo_patient_laila"/>
+            <field name="x_insurer_id" ref="insurer_axa"/>
+            <field name="x_coverage" eval="100"/>
+            <field name="x_start_date" eval="(DateTime.today() + relativedelta(months=-1)).strftime('%Y-%m-%d')"/>
+            <field name="x_end_date" eval="(DateTime.today() + relativedelta(months=11)).strftime('%Y-%m-%d')"/>
+            <field name="x_state">active</field>
+        </record>
+        <function model="stock.picking" name="action_confirm" eval="[[ref('demo_delivery_er'), ref('demo_delivery_icu'), ref('demo_delivery_ot'), ref('demo_delivery_patient_room101')]]"/>
+        <function model="stock.picking" name="action_assign" eval="[[ref('demo_delivery_er'), ref('demo_delivery_icu'), ref('demo_delivery_ot'), ref('demo_delivery_patient_room101')]]"/>
+    </data>
+</odoo>

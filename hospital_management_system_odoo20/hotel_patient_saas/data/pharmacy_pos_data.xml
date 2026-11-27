@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Hospital pharmacy: POS product categories -->
+        <record id="pos_categ_pain" model="pos.category">
+            <field name="name">Pain &amp; Fever</field>
+            <field name="sequence" eval="10"/>
+            <field name="color" eval="1"/>
+        </record>
+        <record id="pos_categ_antibiotics" model="pos.category">
+            <field name="name">Antibiotics</field>
+            <field name="sequence" eval="20"/>
+            <field name="color" eval="4"/>
+        </record>
+        <record id="pos_categ_cold" model="pos.category">
+            <field name="name">Cold &amp; Allergy</field>
+            <field name="sequence" eval="30"/>
+            <field name="color" eval="6"/>
+        </record>
+        <record id="pos_categ_digestive" model="pos.category">
+            <field name="name">Digestive System</field>
+            <field name="sequence" eval="40"/>
+            <field name="color" eval="10"/>
+        </record>
+        <record id="pos_categ_chronic" model="pos.category">
+            <field name="name">Chronic Diseases</field>
+            <field name="sequence" eval="50"/>
+            <field name="color" eval="3"/>
+        </record>
+        <record id="pos_categ_vitamins" model="pos.category">
+            <field name="name">Vitamins &amp; Supplements</field>
+            <field name="sequence" eval="60"/>
+            <field name="color" eval="5"/>
+        </record>
+        <record id="pos_categ_kids" model="pos.category">
+            <field name="name">Kids Medicines</field>
+            <field name="sequence" eval="70"/>
+            <field name="color" eval="2"/>
+        </record>
+        <!-- Payment journals: pharmacy cash drawer, InstaPay and Visa / bank cards -->
+        <record id="journal_pharmacy_cash" model="account.journal">
+            <field name="name">Pharmacy Cash</field>
+            <field name="type">cash</field>
+            <field name="code">PHCSH</field>
+        </record>
+        <record id="journal_instapay" model="account.journal">
+            <field name="name">InstaPay</field>
+            <field name="type">bank</field>
+            <field name="code">INSTA</field>
+        </record>
+        <record id="journal_visa" model="account.journal">
+            <field name="name">Visa / Bank Cards</field>
+            <field name="type">bank</field>
+            <field name="code">VISA</field>
+        </record>
+        <!-- Hospital stock locations: pharmacy and departments (inside the main warehouse, outside WH/Stock) -->
+        <record id="stock_location_pharmacy" model="stock.location">
+            <field name="name">Pharmacy (الصيدلية)</field>
+            <field name="usage">internal</field>
+            <field name="location_id" model="stock.warehouse" eval="obj().env.ref('stock.warehouse0').view_location_id.id"/>
+        </record>
+        <record id="stock_location_departments" model="stock.location">
+            <field name="name">Departments (الأقسام)</field>
+            <field name="usage">view</field>
+            <field name="location_id" model="stock.warehouse" eval="obj().env.ref('stock.warehouse0').view_location_id.id"/>
+        </record>
+        <record id="stock_location_dept_emergency" model="stock.location">
+            <field name="name">Emergency (الطوارئ)</field>
+            <field name="usage">internal</field>
+            <field name="location_id" ref="stock_location_departments"/>
+        </record>
+        <record id="stock_location_dept_icu" model="stock.location">
+            <field name="name">ICU (العناية المركزة)</field>
+            <field name="usage">internal</field>
+            <field name="location_id" ref="stock_location_departments"/>
+        </record>
+        <record id="stock_location_dept_operating" model="stock.location">
+            <field name="name">Operating Rooms (العمليات)</field>
+            <field name="usage">internal</field>
+            <field name="location_id" ref="stock_location_departments"/>
+        </record>
+        <record id="stock_location_dept_wards" model="stock.location">
+            <field name="name">Inpatient Wards (الأقسام الداخلية)</field>
+            <field name="usage">internal</field>
+            <field name="location_id" ref="stock_location_departments"/>
+        </record>
+        <record id="stock_location_dept_nicu" model="stock.location">
+            <field name="name">NICU (الحضانات)</field>
+            <field name="usage">internal</field>
+            <field name="location_id" ref="stock_location_departments"/>
+        </record>
+        <!-- Operation types: pharmacy requests and department / operating room issues are internal transfers -->
+        <record id="picking_type_pharmacy_request" model="stock.picking.type">
+            <field name="name">Pharmacy Requests</field>
+            <field name="code">internal</field>
+            <field name="sequence_code">PHR</field>
+            <field name="warehouse_id" ref="stock.warehouse0"/>
+            <field name="default_location_src_id" ref="stock.stock_location_stock"/>
+            <field name="default_location_dest_id" ref="stock_location_pharmacy"/>
+            <field name="sequence" eval="30"/>
+        </record>
+        <record id="picking_type_department_issue" model="stock.picking.type">
+            <field name="name">Department Issues</field>
+            <field name="code">internal</field>
+            <field name="sequence_code">DPI</field>
+            <field name="warehouse_id" ref="stock.warehouse0"/>
+            <field name="default_location_src_id" ref="stock.stock_location_stock"/>
+            <field name="default_location_dest_id" ref="stock_location_dept_wards"/>
+            <field name="sequence" eval="31"/>
+        </record>
+        <record id="picking_type_pharmacy_pos" model="stock.picking.type">
+            <field name="name">Pharmacy POS Orders</field>
+            <field name="code">outgoing</field>
+            <field name="sequence_code">PHPOS</field>
+            <field name="warehouse_id" ref="stock.warehouse0"/>
+            <field name="default_location_src_id" ref="stock_location_pharmacy"/>
+            <field name="default_location_dest_id" ref="stock.stock_location_customers"/>
+            <field name="sequence" eval="32"/>
+        </record>
+        <!-- POS payment methods -->
+        <record id="pos_pm_pharmacy_cash" model="pos.payment.method">
+            <field name="name">Cash</field>
+            <field name="journal_id" ref="journal_pharmacy_cash"/>
+            <field name="sequence" eval="1"/>
+            <field name="type">cash</field>
+        </record>
+        <record id="pos_pm_instapay" model="pos.payment.method">
+            <field name="name">InstaPay</field>
+            <field name="journal_id" ref="journal_instapay"/>
+            <field name="sequence" eval="2"/>
+            <field name="type">bank</field>
+        </record>
+        <record id="pos_pm_visa" model="pos.payment.method">
+            <field name="name">Visa</field>
+            <field name="journal_id" ref="journal_visa"/>
+            <field name="sequence" eval="3"/>
+            <field name="type">bank</field>
+        </record>
+        <!-- Hospital pharmacy point of sale (medicine categories only) -->
+        <record id="pos_config_pharmacy" model="pos.config">
+            <field name="name">Hospital Pharmacy (صيدلية المستشفى)</field>
+            <field name="payment_method_ids" eval="[(6, 0, [ref('pos_pm_pharmacy_cash'), ref('pos_pm_instapay'), ref('pos_pm_visa')])]"/>
+            <field name="picking_type_id" ref="picking_type_pharmacy_pos"/>
+            <field name="limit_categories" eval="True"/>
+            <field name="iface_available_categ_ids" eval="[(6, 0, [ref('pos_categ_pain'), ref('pos_categ_antibiotics'), ref('pos_categ_cold'), ref('pos_categ_digestive'), ref('pos_categ_chronic'), ref('pos_categ_vitamins'), ref('pos_categ_kids')])]"/>
+            <field name="use_header_or_footer" eval="True"/>
+            <field name="receipt_footer">مع تمنياتنا بالشفاء العاجل</field>
+        </record>
+    </data>
+    <data>
+        <record id="action_pharmacy_medicines" model="ir.actions.act_window">
+            <field name="name">Medicines</field>
+            <field name="res_model">product.template</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="domain" eval="[('categ_id', 'child_of', ref('product_category_medicines'))]"/>
+            <field name="context" eval="{'default_categ_id': ref('product_category_medicines'), 'default_available_in_pos': True, 'default_is_storable': True, 'default_taxes_id': []}"/>
+            <field name="help">&lt;p class="o_view_nocontent_smiling_face"&gt;Add your first medicine&lt;/p&gt;&lt;p&gt;Medicines listed here are sold from the Hospital Pharmacy point of sale (cash, InstaPay or Visa).&lt;/p&gt;</field>
+        </record>
+        <record id="action_pharmacy_requests" model="ir.actions.act_window">
+            <field name="name">Pharmacy Requests</field>
+            <field name="res_model">stock.picking</field>
+            <field name="view_mode">list,kanban,form</field>
+            <field name="domain" eval="[('picking_type_id', '=', ref('picking_type_pharmacy_request'))]"/>
+            <field name="context" eval="{'default_picking_type_id': ref('picking_type_pharmacy_request'), 'restricted_picking_type_code': 'internal'}"/>
+            <field name="help">&lt;p class="o_view_nocontent_smiling_face"&gt;No pharmacy requests yet&lt;/p&gt;&lt;p&gt;The pharmacy requests medicines from the main store; validating the transfer moves the stock (with its lots and expiry dates) to the pharmacy.&lt;/p&gt;</field>
+        </record>
+        <record id="action_department_issues" model="ir.actions.act_window">
+            <field name="name">Department Issues</field>
+            <field name="res_model">stock.picking</field>
+            <field name="view_mode">list,kanban,form</field>
+            <field name="domain" eval="[('picking_type_id', '=', ref('picking_type_department_issue'))]"/>
+            <field name="context" eval="{'default_picking_type_id': ref('picking_type_department_issue'), 'restricted_picking_type_code': 'internal'}"/>
+            <field name="help">&lt;p class="o_view_nocontent_smiling_face"&gt;No department issues yet&lt;/p&gt;&lt;p&gt;Issue medicines and supplies from the main store to a department or the operating rooms: choose the department as destination location.&lt;/p&gt;</field>
+        </record>
+        <record id="action_pharmacy_sales" model="ir.actions.act_window">
+            <field name="name">Pharmacy Sales</field>
+            <field name="res_model">pos.order</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain" eval="[('config_id', '=', ref('pos_config_pharmacy'))]"/>
+        </record>
+        <record id="view_medicine_lot_list" model="ir.ui.view">
+            <field name="name">stock.lot.list.hospital.medicines</field>
+            <field name="model">stock.lot</field>
+            <field name="type">list</field>
+            <field name="mode">primary</field>
+            <field name="arch" type="xml"><list decoration-danger="product_expiry_alert" create="0">
+                <field name="product_id"/>
+                <field name="name"/>
+                <field name="expiration_date"/>
+                <field name="alert_date" optional="show"/>
+                <field name="removal_date" optional="hide"/>
+                <field name="product_qty" string="On Hand"/>
+                <field name="product_expiry_alert" column_invisible="1"/>
+            </list></field>
+        </record>
+        <record id="view_medicine_lot_search" model="ir.ui.view">
+            <field name="name">stock.lot.search.hospital.medicines</field>
+            <field name="model">stock.lot</field>
+            <field name="type">search</field>
+            <field name="mode">primary</field>
+            <field name="arch" type="xml"><search>
+                <field name="product_id"/>
+                <field name="name"/>
+                <filter name="expired" string="Expired" domain="[('expiration_date', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="expiring_90" string="Expiring within 90 days" domain="[('expiration_date', '&gt;=', context_today().strftime('%Y-%m-%d')), ('expiration_date', '&lt;=', (context_today() + relativedelta(days=90)).strftime('%Y-%m-%d'))]"/>
+                <filter name="alert" string="Expiry Alert Reached" domain="[('alert_date', '&lt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_product" string="Medicine" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_expiry" string="Expiry Month" context="{'group_by': 'expiration_date:month'}"/>
+                </group>
+            </search></field>
+        </record>
+        <record id="action_medicine_lots" model="ir.actions.act_window">
+            <field name="name">Medicine Lots &amp; Expiry</field>
+            <field name="res_model">stock.lot</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain" eval="[('product_id.categ_id', 'child_of', ref('product_category_medicines'))]"/>
+            <field name="context">{'search_default_group_product': 0}</field>
+            <field name="search_view_id" ref="view_medicine_lot_search"/>
+            <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'sequence': 1, 'view_mode': 'list', 'view_id': ref('view_medicine_lot_list')})]"/>
+            <field name="help">&lt;p class="o_view_nocontent_smiling_face"&gt;No medicine lots yet&lt;/p&gt;&lt;p&gt;Lots and expiry dates are recorded when medicines are received in the store.&lt;/p&gt;</field>
+        </record>
+        <record id="menu_hospital_pharmacy" model="ir.ui.menu">
+            <field name="name">Pharmacy</field>
+            <field name="parent_id" ref="menu_hotel_root"/>
+            <field name="sequence" eval="65"/>
+        </record>
+        <record id="menu_pharmacy_pos" model="ir.ui.menu">
+            <field name="name">Point of Sale</field>
+            <field name="parent_id" ref="menu_hospital_pharmacy"/>
+            <field name="sequence" eval="10"/>
+            <field name="action" ref="point_of_sale.action_pos_config_kanban"/>
+        </record>
+        <record id="menu_pharmacy_orders" model="ir.ui.menu">
+            <field name="name">Pharmacy Requests</field>
+            <field name="parent_id" ref="menu_hospital_pharmacy"/>
+            <field name="sequence" eval="20"/>
+            <field name="action" ref="action_pharmacy_requests"/>
+        </record>
+        <record id="menu_pharmacy_medicines" model="ir.ui.menu">
+            <field name="name">Medicines</field>
+            <field name="parent_id" ref="menu_hospital_pharmacy"/>
+            <field name="sequence" eval="30"/>
+            <field name="action" ref="action_pharmacy_medicines"/>
+        </record>
+        <record id="menu_pharmacy_categories" model="ir.ui.menu">
+            <field name="name">Medicine Categories</field>
+            <field name="parent_id" ref="menu_hospital_pharmacy"/>
+            <field name="sequence" eval="40"/>
+            <field name="action" ref="point_of_sale.product_pos_category_action"/>
+        </record>
+        <record id="menu_pharmacy_payment_methods" model="ir.ui.menu">
+            <field name="name">Payment Methods</field>
+            <field name="parent_id" ref="menu_hospital_pharmacy"/>
+            <field name="sequence" eval="50"/>
+            <field name="action" ref="point_of_sale.action_pos_payment_method_form"/>
+        </record>
+        <record id="menu_pharmacy_sales" model="ir.ui.menu">
+            <field name="name">Pharmacy Sales</field>
+            <field name="parent_id" ref="menu_hospital_pharmacy"/>
+            <field name="sequence" eval="25"/>
+            <field name="action" ref="action_pharmacy_sales"/>
+        </record>
+        <record id="menu_pharmacy_lots" model="ir.ui.menu">
+            <field name="name">Medicine Lots &amp; Expiry</field>
+            <field name="parent_id" ref="menu_hospital_pharmacy"/>
+            <field name="sequence" eval="35"/>
+            <field name="action" ref="action_medicine_lots"/>
+        </record>
+        <record id="menu_hospital_store" model="ir.ui.menu">
+            <field name="name">Store</field>
+            <field name="parent_id" ref="menu_hotel_root"/>
+            <field name="sequence" eval="67"/>
+        </record>
+        <record id="menu_store_department_issues" model="ir.ui.menu">
+            <field name="name">Department &amp; OR Issues</field>
+            <field name="parent_id" ref="menu_hospital_store"/>
+            <field name="sequence" eval="10"/>
+            <field name="action" ref="action_department_issues"/>
+        </record>
+        <record id="menu_store_pharmacy_requests" model="ir.ui.menu">
+            <field name="name">Pharmacy Requests</field>
+            <field name="parent_id" ref="menu_hospital_store"/>
+            <field name="sequence" eval="20"/>
+            <field name="action" ref="action_pharmacy_requests"/>
+        </record>
+        <record id="menu_store_lots" model="ir.ui.menu">
+            <field name="name">Medicine Lots &amp; Expiry</field>
+            <field name="parent_id" ref="menu_hospital_store"/>
+            <field name="sequence" eval="30"/>
+            <field name="action" ref="action_medicine_lots"/>
+        </record>
+        <!-- storage locations and lots / serial numbers for every internal user -->
+        <record id="base.group_user" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('stock.group_stock_multi_locations')), (4, ref('stock.group_production_lot'))]"/>
+        </record>
+    </data>
+</odoo>
